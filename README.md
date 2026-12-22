@@ -23,6 +23,7 @@ match on your phone and share it with your opponent.
 [Screenshots](#-screenshots) •
 [Features](#-features) •
 [Your stats](#-get-your-stats) •
+[Requirements](#-requirements) •
 [Controls](#-controls) •
 [Build](#-build-from-source) •
 [Data and privacy](#-data-and-privacy)
@@ -110,12 +111,31 @@ screen opens the link of the last saved match again.
 
 The full guide is in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
-## ⌚ Supported watches
+## ⌚ Requirements
 
-Any Wear OS 3 or newer watch (Android 11, API 30, and up): Pixel Watch,
-Galaxy Watch 4 and newer, and the other Wear OS watches. The screens are
-made for round faces and also work on square ones. Heart rate, steps and GPS
-are used when the watch has them. Version 1 is for singles.
+**Watch: Wear OS 3 or newer** (Android 11, API 30, and up), round or square.
+
+Some of the oldest watches that run it:
+
+* Samsung Galaxy Watch4 and Galaxy Watch4 Classic (2021) and every later
+  Galaxy Watch
+* Google Pixel Watch (2022) and every later Pixel Watch
+* Fossil Gen 6, Mobvoi TicWatch Pro 3 GPS, TicWatch Pro 3 Ultra and
+  TicWatch E3, once updated to Wear OS 3
+* TicWatch Pro 5, OnePlus Watch 2 and the other Wear OS 3, 4, 5 and 6 watches
+
+Why not Wear OS 2: heart rate, calories, steps, distance and GPS come from
+Health Services, the battery friendly exercise service of Wear OS, which
+exists only on Wear OS 3 and newer. Wear OS 2 watches that never got Wear OS 3
+(such as the Fossil Gen 5 or the TicWatch E2) cannot install the app.
+
+Heart rate, steps and GPS are used when the watch has them; without them the
+app still keeps the score. The app is small (no ads, no analytics, no
+network) and runs well on the older watches above. Version 1 is for singles.
+
+**Phone**: the watch opens the report in the browser of the paired Android
+phone. With any other phone, scan the QR code that the watch shows. The
+report runs in any recent browser.
 
 ## 🌍 Languages
 

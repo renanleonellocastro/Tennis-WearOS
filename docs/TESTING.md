@@ -33,8 +33,9 @@ Three levels, all automated.
 `WatchJourneyTest` runs on a Wear OS emulator or a watch, with the real
 Health Services: a detailed match from setup to the share link (endings,
 out side, ace, double fault, menu, end, statistics, tags, share, QR code)
-and a practice with two blocks. CI runs it on an API 33 Wear OS emulator.
-Locally it last passed on the `wearos_large_round` API 34 emulator.
+and a practice with two blocks. CI runs it on two Wear OS emulators: API 30
+(Wear OS 3, the lowest version the app supports) and API 33. Locally it
+passes on the `wearos_large_round` emulator at API 30 and API 34 (Wear OS 5).
 
 With `-e screenshots true` the same suite saves each screen;
 `make screenshots` runs it in English and Portuguese and pulls the images
