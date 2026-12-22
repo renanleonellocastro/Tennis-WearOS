@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Tennis-WearOS"
-include(":core", ":quality")
+include(":core", ":quality", ":app")
