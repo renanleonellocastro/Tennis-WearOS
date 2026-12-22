@@ -18,10 +18,7 @@ class MatchMenuActions(private val state: AppState, private val session: MatchSe
 
     fun openFixScore() = state.show(Screen.FixScore)
 
-    fun undoGame() {
-        session.undoGame()
-        state.show(Screen.Match)
-    }
+    fun undoGame() = match.fixed(session.undoGame())
 
     fun awardGame(player: Int) = match.logged(session.awardGame(player))
 

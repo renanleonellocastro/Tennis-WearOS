@@ -52,10 +52,12 @@ match on your phone and share it with your opponent.
 
 - 🎾 **Live scoring**: tap the left half for your point, the right half
   for the opponent's. Game points in large digits, the sets above and a
-  dot over the server.
+  ball over the server, with a **2** on a second serve.
+- 🟩 **Mini court**: between the scores, the quarter the server stands in
+  (deuce or ad side) and the end each player is on.
 - ⚡ **Endings in one tap**: in detailed mode the next screen asks how the
   point ended: **Out**, **Net**, **Winner**, and **Ace** when the winner
-  served.
+  served, each with the player who hit the last ball.
 - 📍 **Where the ball went**: after **Out**, one more tap says long, wide
   left, wide right or own side, seen by the player who hit it.
 - 🎯 **Serve faults with one tap**: the first **FAULT** marks a second
@@ -65,15 +67,16 @@ match on your phone and share it with your opponent.
   break, 1 set, pro set to 8 games, or a tie break only. No advantage is a
   switch.
 - 🔔 **Big moments**: **BREAK POINT**, **SET POINT** and **MATCH POINT**
-  labels, a notice at each game, set and change of ends, and a different
-  vibration for a point, a fault, an undo and a game.
+  labels in the color of the player who holds them, a notice at each game
+  and set, **Change ends** until the next entry, and a different vibration
+  for a point, a fault, an undo and a game.
 - ↩️ **Undo and fix**: a swipe to the right (or **UNDO**) takes back the
   last entry; the menu can undo a game or give one to either player. A
   match cut short by the app closing can be resumed.
 - 📊 **Stats on the watch**: score, serve, point endings, pressure, time and
   body pages for both players, right after the match.
 - 🏋️ **Practice mode**: count hits and misses in blocks, with the success
-  rate of each block.
+  rate of the open block on screen and of each block in the summary.
 - ❤️ **Health Services**: heart rate, calories, steps, distance and
   optional GPS, recorded as a tennis exercise, also with the screen off.
 - 🗺️ **Web report**: the same free report as the Garmin app, with more

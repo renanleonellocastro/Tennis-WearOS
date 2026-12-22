@@ -33,7 +33,7 @@ class FinalActions(private val state: AppState, private val session: MatchSessio
         state.ports.settings.tags = tags
         val link = ShareLink.url(session.snapshot(tags), ShareLink.UNNAMED, state.ports.language)
         state.ports.settings.lastLink = link
-        state.closeSession(Screen.Share(link))
+        state.closeSession(Screen.Share(link), Farewell.SAVED)
     }
 
     fun openReport() = state.show(Screen.Report(0))
@@ -46,7 +46,7 @@ class FinalActions(private val state: AppState, private val session: MatchSessio
 
     fun askDiscard() = state.show(Screen.ConfirmDiscard)
 
-    fun confirmDiscard() = state.closeSession()
+    fun confirmDiscard() = state.closeSession(farewell = Farewell.DISCARDED)
 
     fun backToFinal() = state.show(Screen.Final)
 

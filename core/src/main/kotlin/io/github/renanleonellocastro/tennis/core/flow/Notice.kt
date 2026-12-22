@@ -14,7 +14,12 @@ enum class Notice {
     UNDO,
     ;
 
+    /** How long the notice shows; null keeps it until the next entry. The change of ends is read on the way to the bench. */
+    val visibleMillis: Long? get() = if (this == CHANGE_ENDS) null else VISIBLE_MILLIS
+
     companion object {
+        const val VISIBLE_MILLIS = 4000L
+
         fun of(outcome: Int, state: MatchState): Notice = when {
             Outcome.has(outcome, Outcome.MATCH) -> MATCH_OVER
             state.isChangeOfEndsDue -> CHANGE_ENDS

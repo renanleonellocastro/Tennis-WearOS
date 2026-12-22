@@ -4,6 +4,10 @@ package io.github.renanleonellocastro.tennis.core.app
 sealed interface Screen {
     data object Home : Screen
 
+    data object About : Screen
+
+    data object ConfirmDiscardStored : Screen
+
     data object Setup : Screen
 
     data object Match : Screen

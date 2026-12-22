@@ -11,6 +11,7 @@ import io.github.renanleonellocastro.tennis.core.app.TennisFlow
 import io.github.renanleonellocastro.tennis.core.session.ExerciseReading
 import io.github.renanleonellocastro.tennis.core.session.SessionFactory
 import io.github.renanleonellocastro.tennis.core.session.TimeSource
+import io.github.renanleonellocastro.tennis.wear.device.PackageGps
 import io.github.renanleonellocastro.tennis.wear.device.RemotePhone
 import io.github.renanleonellocastro.tennis.wear.device.SystemTime
 import io.github.renanleonellocastro.tennis.wear.device.VibratorHaptics
@@ -29,7 +30,7 @@ class AppGraph(context: Context, exercise: (AppGraph) -> ExercisePort, phone: Ph
     private val store = PreferencesMatchStore(context)
     private val ports = AppPorts(
         exercise(this), VibratorHaptics(context), phone, PreferencesSettings(context), store,
-        SessionFactory(time, store), Locale.getDefault().language,
+        SessionFactory(time, store), Locale.getDefault().language, PackageGps(context), BuildConfig.VERSION_NAME,
     )
     val flow = TennisFlow(ports) { version++ }
 

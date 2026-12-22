@@ -11,7 +11,7 @@ fun MatchScreen(play: MatchActions) {
     ScreenFrame(onBack = play::back) {
         when (val step = play.step) {
             is PointStep.HowItEnded -> EndingPicker(step, play)
-            is PointStep.WhereOut -> OutSidePicker(play)
+            is PointStep.WhereOut -> OutSidePicker(step, play)
             PointStep.Idle -> ScoreView(play)
         }
     }

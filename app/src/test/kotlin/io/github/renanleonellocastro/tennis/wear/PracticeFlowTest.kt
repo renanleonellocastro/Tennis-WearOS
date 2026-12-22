@@ -1,6 +1,7 @@
 package io.github.renanleonellocastro.tennis.wear
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.renanleonellocastro.tennis.core.app.Screen
 import io.github.renanleonellocastro.tennis.wear.support.TestTennisApplication
@@ -25,6 +26,7 @@ class PracticeFlowTest {
         watch.tap("Practice")
         repeat(3) { watch.tapHalf("HIT") }
         watch.tapHalf("MISS")
+        watch.shows("75%")
         watch.tap("NEXT")
         watch.shows("Block 2")
         watch.tapHalf("MISS")
@@ -49,6 +51,7 @@ class PracticeFlowTest {
         watch.shows("Total: 3/4 75%")
         watch.tap("Save")
         watch.shows("Report ready")
+        compose.onNodeWithText("Saved!").assertExists()
         assertTrue(watch.app.graph.flow.practice == null)
     }
 
@@ -66,5 +69,6 @@ class PracticeFlowTest {
         watch.tap("Discard")
         watch.tap("Yes")
         watch.shows("Start match")
+        compose.onNodeWithText("Discarded").assertExists()
     }
 }

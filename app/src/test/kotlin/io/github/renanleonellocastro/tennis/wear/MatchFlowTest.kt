@@ -1,6 +1,7 @@
 package io.github.renanleonellocastro.tennis.wear
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onRoot
@@ -10,6 +11,7 @@ import io.github.renanleonellocastro.tennis.core.app.Screen
 import io.github.renanleonellocastro.tennis.wear.support.TestTennisApplication
 import io.github.renanleonellocastro.tennis.wear.support.WatchRule
 import io.github.renanleonellocastro.tennis.wear.ui.MainActivity
+import io.github.renanleonellocastro.tennis.wear.ui.match.COURT_TAG
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -50,14 +52,44 @@ class MatchFlowTest {
         startOneSetMatch()
         watch.tapHalf("ME")
         watch.tapHalf("OPP")
+        compose.onNodeWithTag(COURT_TAG).assertExists()
         watch.tap("FAULT")
         watch.shows("Fault")
+        watch.shows("2")
         watch.tap("UNDO")
         watch.shows("Undone")
-        compose.mainClock.advanceTimeBy(2_000)
+        compose.mainClock.advanceTimeBy(3_000)
+        watch.shows("Undone")
+        compose.mainClock.advanceTimeBy(1_500)
         compose.onNodeWithText("Undone").assertDoesNotExist()
         watch.back()
         assertEquals(1, flow.match!!.session.engine.entries.size)
+    }
+
+    @Test
+    fun `the change of ends stays until the next entry`() {
+        startOneSetMatch()
+        repeat(4) { watch.tapHalf("ME") }
+        compose.mainClock.advanceTimeBy(10_000)
+        watch.shows("Change ends")
+        watch.tapHalf("ME")
+        compose.onNodeWithText("Change ends").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a watch without GPS has no GPS row`() {
+        watch.app.setGps(false)
+        watch.tap("Start match")
+        watch.shows("Serves first")
+        compose.onNodeWithText("GPS").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the about screen shows the version`() {
+        watch.tap("About")
+        watch.shows("Tennis ${BuildConfig.VERSION_NAME}")
+        watch.back()
+        watch.shows("Start match")
     }
 
     @Test
@@ -75,6 +107,10 @@ class MatchFlowTest {
         watch.tap("MORE")
         watch.tap("Pause")
         watch.shows("Paused")
+        watch.tapHalf("OPP")
+        assertEquals(0, flow.match!!.session.engine.entries.size)
+        watch.tap("MORE")
+        watch.tap("Pause")
         watch.tap("MORE")
         watch.tap("Resume")
         watch.tap("MORE")
@@ -83,6 +119,7 @@ class MatchFlowTest {
         watch.tap("MORE")
         watch.tap("Fix the score")
         watch.tap("Undo game")
+        watch.shows("Game")
         watch.tap("MORE")
         watch.tap("Fix the score")
         watch.tap("Game for opp.")
@@ -111,6 +148,9 @@ class MatchFlowTest {
         watch.tap("Save")
         watch.tap("Save")
         watch.shows("Report ready")
+        compose.onNodeWithText("Saved!").assertExists()
+        compose.mainClock.advanceTimeBy(2_500)
+        compose.onNodeWithText("Saved!").assertDoesNotExist()
         watch.tap("Open on phone")
         watch.shows("Check your phone")
         assertTrue(watch.app.opened.single().startsWith("https://renanleonellocastro.github.io/Tennis/#r="))
