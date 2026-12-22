@@ -1,0 +1,17 @@
+{
+  "home_resume_match": {"en": "Resume match", "pt": "Retomar partida", "es": "Reanudar partido", "fr": "Reprendre le match", "de": "Match fortsetzen", "it": "Riprendi partita"},
+  "home_discard_match": {"en": "Discard match", "pt": "Descartar partida", "es": "Descartar partido", "fr": "Abandonner le match", "de": "Match verwerfen", "it": "Scarta partita"},
+  "home_last_report": {"en": "Last report", "pt": "Último relatório", "es": "Último informe", "fr": "Dernier rapport", "de": "Letzter Bericht", "it": "Ultimo report"},
+  "notice_fault": {"en": "Fault", "pt": "Falta", "es": "Falta", "fr": "Faute", "de": "Fehler", "it": "Fallo"},
+  "notice_undo": {"en": "Undone", "pt": "Desfeito", "es": "Deshecho", "fr": "Annulé", "de": "Rückgängig", "it": "Annullato"},
+  "notice_match_over": {"en": "Match over", "pt": "Fim de jogo", "es": "Fin del partido", "fr": "Fin du match", "de": "Match vorbei", "it": "Fine partita"},
+  "out_title": {"en": "Where?", "pt": "Onde?", "es": "¿Dónde?", "fr": "Où ?", "de": "Wohin?", "it": "Dove?"},
+  "share_title": {"en": "Report ready", "pt": "Relatório pronto", "es": "Informe listo", "fr": "Rapport prêt", "de": "Bericht fertig", "it": "Report pronto"},
+  "share_open_on_phone": {"en": "Open on phone", "pt": "Abrir no celular", "es": "Abrir en el móvil", "fr": "Ouvrir sur le téléphone", "de": "Auf dem Handy öffnen", "it": "Apri sul telefono"},
+  "share_sent": {"en": "Check your phone", "pt": "Veja no celular", "es": "Mira tu móvil", "fr": "Regardez votre téléphone", "de": "Schau aufs Handy", "it": "Guarda il telefono"},
+  "share_show_code": {"en": "Show QR code", "pt": "Mostrar QR code", "es": "Mostrar código QR", "fr": "Afficher le code QR", "de": "QR Code zeigen", "it": "Mostra codice QR"},
+  "share_too_long": {"en": "Too long for a code. Open it on the phone.", "pt": "Longo demais para um código. Abra no celular.", "es": "Demasiado largo para un código. Ábrelo en el móvil.", "fr": "Trop long pour un code. Ouvrez le sur le téléphone.", "de": "Zu lang für einen Code. Öffne ihn auf dem Handy.", "it": "Troppo lungo per un codice. Aprilo sul telefono."},
+  "share_done": {"en": "Done", "pt": "Concluir", "es": "Listo", "fr": "Terminé", "de": "Fertig", "it": "Fatto"},
+  "exercise_channel": {"en": "Match in progress", "pt": "Partida em andamento", "es": "Partido en curso", "fr": "Match en cours", "de": "Match läuft", "it": "Partita in corso"},
+  "exercise_notification": {"en": "Recording heart rate and movement", "pt": "Gravando frequência cardíaca e movimento", "es": "Grabando frecuencia cardíaca y movimiento", "fr": "Enregistrement du rythme cardiaque et des mouvements", "de": "Puls und Bewegung werden aufgezeichnet", "it": "Registrazione di battito e movimento"}
+}

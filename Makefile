@@ -1,17 +1,38 @@
-# Developer entry points. Requires JDK 17 or later and Node 22 or later; the
-# Android SDK is needed from the app module on (see CONTRIBUTING.md).
+# Developer entry points. Needs JDK 17, Node 22 or later, Python 3 and the
+# Android SDK (see CONTRIBUTING.md). The end to end suite and the screenshots
+# also need a running Wear OS emulator or a watch on adb.
 
 GRADLE ?= ./gradlew
 GRADLE_FLAGS ?= --console=plain
 
-.PHONY: help check test gate test-core test-quality clean
+.PHONY: help check test gate strings strings-check lint build test-core test-quality test-app e2e screenshots store-graphics clean
 
 help:
 	@echo "Targets:"
-	@echo "  check         Run every local quality gate (see docs/QUALITY.md)"
-	@echo "  test          Unit and integration tests at 100% line and branch coverage"
-	@echo "  gate          Function length and one class per file gate"
-	@echo "  clean         Remove build output"
+	@echo "  check           Every local gate: strings, code rules, lint, tests at full coverage, builds"
+	@echo "  test            Unit and integration tests at 100% coverage (core, gate, app)"
+	@echo "  e2e             End to end tests on a running Wear OS emulator or watch"
+	@echo "  screenshots     Screens in English and Portuguese into docs/images (needs an emulator)"
+	@echo "  store-graphics  Google Play images into docs/store from docs/images"
+	@echo "  strings         Rebuild the string files from the Garmin app's catalogs"
+	@echo "  clean           Remove build output"
+
+# The string files come from the Garmin app at the viewer commit pinned in build.gradle.kts.
+strings:
+	$(GRADLE) $(GRADLE_FLAGS) -q :viewerCheckout
+	python3 scripts/import_garmin_strings.py build/viewer
+
+strings-check: strings
+	git diff --exit-code -- app/src/main/res
+
+gate:
+	$(GRADLE) $(GRADLE_FLAGS) :quality:run
+
+lint:
+	$(GRADLE) $(GRADLE_FLAGS) :app:lintDebug
+
+build:
+	$(GRADLE) $(GRADLE_FLAGS) :app:assembleDebug :app:assembleRelease
 
 # The core: rules of tennis, sessions, report and share link, with the viewer contract test.
 test-core:
@@ -21,12 +42,22 @@ test-core:
 test-quality:
 	$(GRADLE) $(GRADLE_FLAGS) :quality:test :quality:koverVerify
 
-test: test-core test-quality
+# The screens on Robolectric, with the real Android storage and vibration.
+test-app:
+	$(GRADLE) $(GRADLE_FLAGS) :app:testDebugUnitTest :app:koverVerifyApp
 
-gate:
-	$(GRADLE) $(GRADLE_FLAGS) :quality:run
+test: test-core test-quality test-app
 
-check: gate test
+check: strings-check gate lint test build
+
+e2e:
+	$(GRADLE) $(GRADLE_FLAGS) :app:connectedDebugAndroidTest
+
+screenshots:
+	sh scripts/screenshots.sh
+
+store-graphics:
+	python3 scripts/store_graphics.py
 
 clean:
 	$(GRADLE) $(GRADLE_FLAGS) clean
