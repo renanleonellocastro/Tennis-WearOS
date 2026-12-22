@@ -5,6 +5,7 @@ import io.github.renanleonellocastro.tennis.core.engine.LoggedEntry
 import io.github.renanleonellocastro.tennis.core.engine.MatchEngine
 import io.github.renanleonellocastro.tennis.core.engine.Outcome
 import io.github.renanleonellocastro.tennis.core.engine.ScoreFixer
+import io.github.renanleonellocastro.tennis.core.flow.ScoreText
 import io.github.renanleonellocastro.tennis.core.model.Ending
 import io.github.renanleonellocastro.tennis.core.model.MatchSetup
 import io.github.renanleonellocastro.tennis.core.model.MatchTags
@@ -13,6 +14,8 @@ import io.github.renanleonellocastro.tennis.core.model.SetupWord
 import io.github.renanleonellocastro.tennis.core.practice.MotionStamp
 import io.github.renanleonellocastro.tennis.core.share.MatchPart
 import io.github.renanleonellocastro.tennis.core.share.Snapshot
+import io.github.renanleonellocastro.tennis.core.workout.Workout
+import io.github.renanleonellocastro.tennis.core.workout.WorkoutFactory
 
 /**
  * A match being played: the scoring engine, the activity clocks and sensors,
@@ -53,10 +56,12 @@ class MatchSession(
         save()
     }
 
-    fun snapshot(tags: MatchTags): Snapshot {
-        val ends = setEnds + listOfNotNull(openSetEnd())
-        return Snapshot.of(Snapshot.KIND_MATCH, recorder.record(), MatchPart.of(SetupWord.of(setup, tags), engine.entries, ends))
-    }
+    fun snapshot(tags: MatchTags): Snapshot =
+        Snapshot.of(Snapshot.KIND_MATCH, recorder.record(), MatchPart.of(SetupWord.of(setup, tags), engine.entries, setBounds()))
+
+    /** The match as a health app stores it, with one lap per set. */
+    fun workout(tags: MatchTags): Workout? =
+        WorkoutFactory.match(recorder.record(), ScoreText.of(engine.state), tags, setBounds())
 
     fun stored(): StoredMatch = StoredMatch(setup, engine.entries, setEnds.toList(), recorder.stored())
 
@@ -82,6 +87,8 @@ class MatchSession(
         save()
         return isChanged
     }
+
+    private fun setBounds(): List<MotionStamp> = setEnds + listOfNotNull(openSetEnd())
 
     /** The end of a set that has started and not closed, for its steps and meters. A finished match has none. */
     private fun openSetEnd(): MotionStamp? {

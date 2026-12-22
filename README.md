@@ -79,6 +79,9 @@ match on your phone and share it with your opponent.
   rate of the open block on screen and of each block in the summary.
 - ❤️ **Health Services**: heart rate, calories, steps, distance and
   optional GPS, recorded as a tennis exercise, also with the screen off.
+- 💚 **Health Connect**: one tap saves the match or the practice on the
+  phone as a tennis exercise, with one lap per set or block, the route, heart
+  rate, calories, steps and distance, through the small Tennis phone app.
 - 🗺️ **Web report**: the same free report as the Garmin app, with more
   than 20 cards, opened on your phone with one tap.
 - 🌍 **6 languages** following the watch: English, Português, Español,
@@ -95,6 +98,11 @@ There is no file to export. At the end of a match:
    any phone camera can open.
 3. On the phone, type the names of the players if you like and share the
    link with your opponent. It opens in any browser, with no app.
+
+To keep the match with your other workouts, tap **Save to Health Connect**
+on the same screen. The Tennis app on the phone opens and saves it as a
+tennis exercise in Health Connect, where the other health apps you allow can
+read it (see [Health Connect](#-health-connect)).
 
 The link is the same one the
 [web report](https://renanleonellocastro.github.io/Tennis/) makes for the
@@ -138,7 +146,34 @@ network) and runs well on the older watches above. Version 1 is for singles.
 
 **Phone**: the watch opens the report in the browser of the paired Android
 phone. With any other phone, scan the QR code that the watch shows. The
-report runs in any recent browser.
+report runs in any recent browser. Saving to Health Connect needs the Tennis
+phone app on an Android 9 or newer phone; Health Connect is part of Android
+14 and newer, and an app from Google Play on Android 9 to 13.
+
+## 💚 Health Connect
+
+Health Connect lives on the phone, not on the watch: Google's guidance is
+that a Wear OS app records the workout with Health Services and writes it to
+Health Connect from its phone app. So the repository has a second, small app
+in `phone/`, with no screens of its own beyond a status line:
+
+1. On the watch, after saving, tap **Save to Health Connect**. The watch
+   opens a `tenniswear://` link on the paired phone, carrying the workout
+   compressed (the same way as the report link, but with the GPS positions,
+   so it only goes to your own phone).
+2. The Tennis phone app asks once for permission to write exercise, route,
+   heart rate, calories, steps and distance, then saves:
+   * a **tennis exercise** named after the score, with the surface and the
+     kind of match as notes and **one lap per set** (one per block in a
+     practice),
+   * the **route**, when GPS was on,
+   * the **heart rate** samples and the **calories, steps and distance**
+     totals.
+3. Saving the same match again replaces it instead of adding a copy, so
+   **Last report** can send it again after you install the phone app.
+
+The phone app only writes; it never reads your health data. If it is not
+installed, the watch shows **Check your phone** and nothing happens there.
 
 ## 🌍 Languages
 
@@ -163,6 +198,8 @@ The web report speaks English and Brazilian Portuguese.
 - **The report runs in your browser.** The link carries the report itself,
   after the `#`, which browsers never send to a server. Court positions in
   a link are in meters relative to the court, never GPS coordinates.
+- **Health Connect**: only when you tap **Save to Health Connect**, and
+  only to write. The phone app has no internet permission either.
 - **Permissions**: body sensors and physical activity for heart rate,
   calories and steps; location only to draw where you stood when GPS is on
   in the setup; notifications for the notice that a match is recording.
@@ -189,10 +226,12 @@ time setup is in [CONTRIBUTING.md](CONTRIBUTING.md).
 make check         # every local gate: strings, code rules, lint, tests at 100% coverage, builds
 make test          # unit and integration tests
 make e2e           # end to end tests on a running Wear OS emulator or watch
+make e2e-phone     # the phone app with the real Health Connect, on an Android 14+ emulator
 make screenshots   # the screens in English and Portuguese, into docs/images
 ```
 
-To try it on a watch with adb debugging on, run `./gradlew :app:installDebug`.
+To try it on a watch with adb debugging on, run `./gradlew :app:installDebug`;
+for the phone app, `./gradlew :phone:installDebug` on the paired phone.
 
 Project layout:
 
@@ -201,6 +240,7 @@ Project layout:
   the share link and the actions of every screen
 * `app/`: the Wear OS app: Compose screens over the core, and the adapters
   to Health Services, storage, vibration and the paired phone
+* `phone/`: the small phone app that saves a workout in Health Connect
 * `quality/`: the code rules gate (functions of at most 10 lines, one class
   per file)
 * `tests/viewer/`: the contract test that reads the watch's link with the

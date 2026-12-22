@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Tennis</string>
+    <string name="close">Close</string>
+    <string name="title_match">Tennis match %1$s</string>
+    <string name="title_practice">Tennis practice</string>
+    <string name="surface_clay">Clay</string>
+    <string name="surface_hard">Hard court</string>
+    <string name="surface_grass">Grass</string>
+    <string name="kind_match">Match</string>
+    <string name="kind_friendly">Friendly</string>
+    <string name="status_how_to">Save a match or a practice on the watch, then tap Save to Health Connect. It is saved here as a tennis exercise.</string>
+    <string name="status_saving">Saving to Health Connect…</string>
+    <string name="status_saved">Saved to Health Connect.</string>
+    <string name="status_unavailable">Health Connect is not ready on this phone. Install or update it from Google Play, then try again from the watch.</string>
+    <string name="status_denied">To save, allow Tennis to write exercise in Health Connect, then try again from the watch.</string>
+    <string name="status_failed">Health Connect did not save it. Try again from the watch.</string>
+    <string name="privacy_title">Tennis and your health data</string>
+    <string name="privacy_text">Tennis only writes to Health Connect, and only when you tap Save to Health Connect on the watch: the tennis exercise with one lap per set or block, its route when GPS was on, and the heart rate, calories, steps and distance the watch measured. It never reads your health data. The app has no internet access, no account, no ads and no tracking, and nothing leaves your phone. You can change these permissions or delete the data at any time in Health Connect.</string>
+</resources>

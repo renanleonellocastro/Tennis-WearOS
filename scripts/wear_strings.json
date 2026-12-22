@@ -8,6 +8,7 @@
   "share_title": {"en": "Report ready", "pt": "Relatório pronto", "es": "Informe listo", "fr": "Rapport prêt", "de": "Bericht fertig", "it": "Report pronto"},
   "share_open_on_phone": {"en": "Open on phone", "pt": "Abrir no celular", "es": "Abrir en el móvil", "fr": "Ouvrir sur le téléphone", "de": "Auf dem Handy öffnen", "it": "Apri sul telefono"},
   "share_sent": {"en": "Check your phone", "pt": "Veja no celular", "es": "Mira tu móvil", "fr": "Regardez votre téléphone", "de": "Schau aufs Handy", "it": "Guarda il telefono"},
+  "share_health_connect": {"en": "Save to Health Connect", "pt": "Salvar no Health Connect", "es": "Guardar en Health Connect", "fr": "Enregistrer dans Health Connect", "de": "In Health Connect speichern", "it": "Salva in Health Connect"},
   "share_show_code": {"en": "Show QR code", "pt": "Mostrar QR code", "es": "Mostrar código QR", "fr": "Afficher le code QR", "de": "QR Code zeigen", "it": "Mostra codice QR"},
   "share_too_long": {"en": "Too long for a code. Open it on the phone.", "pt": "Longo demais para um código. Abra no celular.", "es": "Demasiado largo para un código. Ábrelo en el móvil.", "fr": "Trop long pour un code. Ouvrez le sur le téléphone.", "de": "Zu lang für einen Code. Öffne ihn auf dem Handy.", "it": "Troppo lungo per un codice. Aprilo sul telefono."},
   "share_done": {"en": "Done", "pt": "Concluir", "es": "Listo", "fr": "Terminé", "de": "Fertig", "it": "Fatto"},

@@ -112,6 +112,7 @@
     <string name="share_title">Relatório pronto</string>
     <string name="share_open_on_phone">Abrir no celular</string>
     <string name="share_sent">Veja no celular</string>
+    <string name="share_health_connect">Salvar no Health Connect</string>
     <string name="share_show_code">Mostrar QR code</string>
     <string name="share_too_long">Longo demais para um código. Abra no celular.</string>
     <string name="share_done">Concluir</string>

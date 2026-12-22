@@ -9,6 +9,14 @@ object ColumnDeltas {
         deltas(rows.map { row -> row[column] })
     }
 
+    /** The rows back from their columns of deltas. */
+    fun restore(columns: List<List<Int>>): List<List<Int>> {
+        val sums = columns.map(::runningSums)
+        return List(sums.firstOrNull()?.size ?: 0) { row -> sums.map { it[row] } }
+    }
+
+    private fun runningSums(deltas: List<Int>): List<Int> = deltas.runningReduce(Int::plus)
+
     private fun deltas(values: List<Int>): List<Int> =
         values.mapIndexed { index, value -> if (index == 0) value else value - values[index - 1] }
 }

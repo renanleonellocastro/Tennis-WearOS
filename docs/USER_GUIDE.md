@@ -93,6 +93,13 @@ The final score shows the result, the sets and the playing time.
 After **Save**:
 
 * **Open on phone** opens the report in the browser of the paired phone.
+* **Save to Health Connect** sends the match (or the practice) to the
+  Tennis app on the paired Android phone, which saves it in Health Connect as
+  a tennis exercise: one lap per set or block, the route when GPS was on,
+  heart rate, calories, steps and distance. The first time, the phone asks
+  for permission. Saving the same match twice keeps one copy. Without the
+  phone app nothing is saved; install it and send the match again from
+  **Last report**.
 * **Show QR code** shows the link as a code for any phone camera. A very
   long match may not fit in a code; then use the phone.
 * **Done** returns to the home screen.

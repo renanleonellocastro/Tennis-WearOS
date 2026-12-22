@@ -28,12 +28,11 @@ class FinalActions(private val state: AppState, private val session: MatchSessio
 
     fun nextKind() = changeTags { it.copy(kind = MatchKind.entries[(it.kind.ordinal + 1) % MatchKind.entries.size]) }
 
-    /** Remembers the tags, makes the share link of the report and ends the activity. */
+    /** Remembers the tags, makes the share link of the report and the workout, and ends the activity. */
     fun confirmSave() {
         state.ports.settings.tags = tags
         val link = ShareLink.url(session.snapshot(tags), ShareLink.UNNAMED, state.ports.language)
-        state.ports.settings.lastLink = link
-        state.closeSession(Screen.Share(link), Farewell.SAVED)
+        state.closeWithReport(link, session.workout(tags))
     }
 
     fun openReport() = state.show(Screen.Report(0))

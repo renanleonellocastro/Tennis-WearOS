@@ -112,6 +112,7 @@
     <string name="share_title">Informe listo</string>
     <string name="share_open_on_phone">Abrir en el móvil</string>
     <string name="share_sent">Mira tu móvil</string>
+    <string name="share_health_connect">Guardar en Health Connect</string>
     <string name="share_show_code">Mostrar código QR</string>
     <string name="share_too_long">Demasiado largo para un código. Ábrelo en el móvil.</string>
     <string name="share_done">Listo</string>

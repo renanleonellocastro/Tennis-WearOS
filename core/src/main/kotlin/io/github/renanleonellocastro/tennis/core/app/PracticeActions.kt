@@ -38,8 +38,7 @@ class PracticeActions(private val state: AppState, private val session: Practice
 
     fun save() {
         val link = ShareLink.url(session.snapshot(), ShareLink.UNNAMED, state.ports.language)
-        state.ports.settings.lastLink = link
-        state.closeSession(Screen.Share(link), Farewell.SAVED)
+        state.closeWithReport(link, session.workout())
     }
 
     fun askDiscard() = state.show(Screen.ConfirmDiscard)

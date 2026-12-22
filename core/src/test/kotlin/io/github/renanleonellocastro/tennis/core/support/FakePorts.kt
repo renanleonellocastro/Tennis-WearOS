@@ -18,6 +18,7 @@ class FakePorts(val time: FakeTime = FakeTime(), val store: MemoryStore = Memory
         override var setup = MatchSetup()
         override var tags = MatchTags()
         override var lastLink: String? = null
+        override var lastWorkout: String? = null
     }
     private val exercise = object : ExercisePort {
         override fun start(usesGps: Boolean) { calls += "start gps=$usesGps" }

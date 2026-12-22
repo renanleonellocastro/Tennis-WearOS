@@ -10,7 +10,7 @@ import io.github.renanleonellocastro.tennis.core.model.MatchTags
 import io.github.renanleonellocastro.tennis.core.model.Player
 import io.github.renanleonellocastro.tennis.core.model.Surface
 
-/** The last setup, tags and report link, kept by name so a new app version still reads them. */
+/** The last setup, tags, report link and workout link, kept by name so a new app version still reads them. */
 class PreferencesSettings(context: Context) : SettingsStore {
     private val preferences = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     private val defaults = MatchSetup()
@@ -33,6 +33,10 @@ class PreferencesSettings(context: Context) : SettingsStore {
         get() = preferences.getString(LAST_LINK, null)
         set(value) = edit { putString(LAST_LINK, value) }
 
+    override var lastWorkout: String?
+        get() = preferences.getString(LAST_WORKOUT, null)
+        set(value) = edit { putString(LAST_WORKOUT, value) }
+
     private inline fun <reified T : Enum<T>> enumOr(key: String, fallback: T): T =
         enumValues<T>().firstOrNull { it.name == preferences.getString(key, null) } ?: fallback
 
@@ -52,5 +56,6 @@ class PreferencesSettings(context: Context) : SettingsStore {
         const val SURFACE = "surface"
         const val KIND = "kind"
         const val LAST_LINK = "last_link"
+        const val LAST_WORKOUT = "last_workout"
     }
 }
