@@ -1,6 +1,7 @@
 package io.github.renanleonellocastro.tennis.wear.ui.common
 
 import androidx.annotation.StringRes
+import io.github.renanleonellocastro.tennis.core.app.Farewell
 import io.github.renanleonellocastro.tennis.core.flow.Notice
 import io.github.renanleonellocastro.tennis.core.flow.Pressure
 import io.github.renanleonellocastro.tennis.core.model.Ending
@@ -41,6 +42,10 @@ object Labels {
         Notice.CHANGE_ENDS to R.string.notice_change_ends,
         Notice.MATCH_OVER to R.string.notice_match_over,
         Notice.UNDO to R.string.notice_undo,
+    )
+    private val FAREWELLS = mapOf(
+        Farewell.SAVED to R.string.message_saved,
+        Farewell.DISCARDED to R.string.message_discarded,
     )
     private val PRESSURES = mapOf(
         Pressure.BREAK_POINT to R.string.pressure_break_point,
@@ -99,6 +104,8 @@ object Labels {
 
     /** A point needs no text: its vibration is enough. */
     @StringRes fun notice(notice: Notice): Int? = NOTICES[notice]
+
+    @StringRes fun farewell(farewell: Farewell): Int = FAREWELLS.getValue(farewell)
 
     @StringRes fun pressure(pressure: Pressure): Int = PRESSURES.getValue(pressure)
 

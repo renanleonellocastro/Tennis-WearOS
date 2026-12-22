@@ -88,6 +88,10 @@ class WatchAdaptersTest {
         watch.tap("Yes")
         storeMatchWithOnePoint()
         watch.tap("Discard match")
+        watch.tap("No")
+        watch.tap("Discard match")
+        watch.tap("Yes")
+        compose.onNodeWithText("Discarded").assertExists()
         compose.onNodeWithText("Resume match").assertDoesNotExist()
     }
 

@@ -4,11 +4,12 @@ import io.github.renanleonellocastro.tennis.core.flow.Notice
 import io.github.renanleonellocastro.tennis.core.flow.PointInput
 import io.github.renanleonellocastro.tennis.core.flow.PointStep
 import io.github.renanleonellocastro.tennis.core.flow.Scoreboard
+import io.github.renanleonellocastro.tennis.core.flow.Tone
 import io.github.renanleonellocastro.tennis.core.session.MatchSession
 
 /**
  * The match screen: a point for either player, a serve fault, undo and the
- * steps of a detailed point. While paused, a press only ends the pause.
+ * steps of a detailed point. While paused, a press only ends the pause, with a buzz.
  */
 class MatchActions(private val state: AppState, private val session: MatchSession, private val input: PointInput) {
     val scoreboard: Scoreboard get() = Scoreboard.of(session.engine.state)
@@ -24,6 +25,9 @@ class MatchActions(private val state: AppState, private val session: MatchSessio
     /** Counts the notices, so the screen shows the same notice again when it repeats. */
     var noticeSerial: Int = 0
         private set
+
+    /** The points of a player in the player's color, or amber while paused. */
+    fun pointsTone(player: Int): Tone = if (isPaused) Tone.PAUSED else Tone.of(player)
 
     fun pointFor(player: Int) = unlessPaused { logged(input.pointFor(player)) }
 
@@ -69,6 +73,9 @@ class MatchActions(private val state: AppState, private val session: MatchSessio
         }
     }
 
+    /** A score fix that worked says so with the game notice and buzz; one that did nothing only goes back to the score. */
+    fun fixed(isDone: Boolean) = if (isDone) announce(Notice.GAME) else state.show(Screen.Match)
+
     private fun announce(notice: Notice) {
         this.notice = notice
         noticeSerial++
@@ -76,5 +83,11 @@ class MatchActions(private val state: AppState, private val session: MatchSessio
         state.show(Screen.Match)
     }
 
-    private fun unlessPaused(action: () -> Unit) = if (isPaused) resume() else action()
+    private fun unlessPaused(action: () -> Unit) = if (isPaused) wake() else action()
+
+    /** The game buzz tells the player that the press ended the pause and logged nothing. */
+    private fun wake() {
+        state.ports.haptics.buzz(Notice.GAME)
+        resume()
+    }
 }

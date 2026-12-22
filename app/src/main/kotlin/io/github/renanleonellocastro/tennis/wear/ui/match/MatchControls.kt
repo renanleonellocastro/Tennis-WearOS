@@ -19,7 +19,7 @@ import io.github.renanleonellocastro.tennis.wear.ui.common.Labels
 import io.github.renanleonellocastro.tennis.wear.ui.common.SmallKey
 import io.github.renanleonellocastro.tennis.wear.ui.common.TennisColors
 
-/** The bottom of the score: what the next point decides, undo and the serve fault. */
+/** The bottom of the score: what the next point decides, in the color of the player who holds it, undo and the serve fault. */
 @Composable
 fun MatchControls(board: Scoreboard, play: MatchActions) {
     Column(Modifier.fillMaxSize().padding(bottom = 10.dp), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -34,5 +34,5 @@ fun MatchControls(board: Scoreboard, play: MatchActions) {
 @Composable
 private fun PressureLine(board: Scoreboard) {
     val call = board.pressure ?: return
-    Text(stringResource(Labels.pressure(call.pressure)), color = TennisColors.Alert, fontSize = 11.sp)
+    Text(stringResource(Labels.pressure(call.pressure)), color = TennisColors.of(call.tone), fontSize = 11.sp)
 }

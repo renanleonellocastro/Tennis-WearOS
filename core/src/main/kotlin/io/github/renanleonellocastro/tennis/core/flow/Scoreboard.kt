@@ -14,9 +14,16 @@ data class Scoreboard(
     val isSecondServe: Boolean,
     val serveSide: ServeSide,
     val myEnd: CourtEnd,
+    val court: MiniCourt,
     val pressure: PressureCall?,
     val isFinished: Boolean,
 ) {
+    fun serveMark(player: Int): ServeMark = when {
+        player != server -> ServeMark.NONE
+        isSecondServe -> ServeMark.SECOND
+        else -> ServeMark.FIRST
+    }
+
     companion object {
         fun of(state: MatchState): Scoreboard = Scoreboard(
             setScore = ScoreText.of(state),
@@ -25,6 +32,7 @@ data class Scoreboard(
             isSecondServe = state.isSecondServe,
             serveSide = state.serveSide,
             myEnd = state.endOf(Player.ME),
+            court = MiniCourt.of(state),
             pressure = PressureCall.of(state),
             isFinished = state.isFinished,
         )

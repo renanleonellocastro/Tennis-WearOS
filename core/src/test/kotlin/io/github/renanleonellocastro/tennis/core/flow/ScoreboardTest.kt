@@ -3,6 +3,7 @@ package io.github.renanleonellocastro.tennis.core.flow
 import io.github.renanleonellocastro.tennis.core.engine.CourtEnd
 import io.github.renanleonellocastro.tennis.core.engine.Outcome
 import io.github.renanleonellocastro.tennis.core.engine.ServeSide
+import io.github.renanleonellocastro.tennis.core.model.Ending
 import io.github.renanleonellocastro.tennis.core.model.MatchFormat
 import io.github.renanleonellocastro.tennis.core.model.Player
 import io.github.renanleonellocastro.tennis.core.support.Play
@@ -23,6 +24,32 @@ class ScoreboardTest {
         assertEquals(ServeSide.AD, board.serveSide)
         assertEquals(CourtEnd.FAR, board.myEnd)
         assertEquals(false, board.isFinished)
+        assertEquals(ServeMark.NONE, board.serveMark(Player.ME))
+        assertEquals(ServeMark.SECOND, board.serveMark(Player.OPPONENT))
+        assertEquals(ServeMark.FIRST, Scoreboard.of(Play.state("")).serveMark(Player.ME))
+    }
+
+    @Test
+    fun `the mini court puts the server and both players on the side of the serve`() {
+        val start = Scoreboard.of(Play.state("")).court
+        assertEquals(MiniCourt(CourtSpot(isNear = true, isRight = true), CourtSpot(true, true), CourtSpot(false, false)), start)
+        val afterChange = Scoreboard.of(Play.state("MMMM M")).court
+        assertEquals(CourtSpot(isNear = true, isRight = false), afterChange.serve)
+        assertEquals(CourtSpot(isNear = false, isRight = true), afterChange.me)
+        assertEquals(CourtSpot(isNear = true, isRight = false), afterChange.opponent)
+    }
+
+    @Test
+    fun `a notice shows for four seconds, the change of ends until the next entry`() {
+        assertEquals(Notice.VISIBLE_MILLIS, Notice.GAME.visibleMillis)
+        assertNull(Notice.CHANGE_ENDS.visibleMillis)
+    }
+
+    @Test
+    fun `the hitter of the last ball is the winner, or the loser for an error`() {
+        val step = PointStep.HowItEnded(Player.ME, emptyList())
+        assertEquals(Player.ME, step.hitterOf(Ending.WINNER))
+        assertEquals(Player.OPPONENT, step.hitterOf(Ending.ERROR_NET))
     }
 
     @Test
@@ -37,6 +64,8 @@ class ScoreboardTest {
     @Test
     fun `the pressure call names the biggest stake`() {
         assertEquals(PressureCall(Pressure.BREAK_POINT, Player.OPPONENT), PressureCall.of(Play.state("OOO")))
+        assertEquals(Tone.OPPONENT, PressureCall.of(Play.state("OOO"))!!.tone)
+        assertEquals(Tone.ME, PressureCall.of(Play.state(Play.games('M', 5) + "MMM"))!!.tone)
         assertEquals(PressureCall(Pressure.SET_POINT, Player.ME), PressureCall.of(Play.state(Play.games('M', 5) + "MMM")))
         assertEquals(PressureCall(Pressure.MATCH_POINT, Player.ME), PressureCall.of(Play.state(Play.games('M', 11) + "MMM")))
         assertNull(PressureCall.of(Play.state("M")))

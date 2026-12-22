@@ -2,6 +2,7 @@ package io.github.renanleonellocastro.tennis.core.app
 
 import io.github.renanleonellocastro.tennis.core.flow.Notice
 import io.github.renanleonellocastro.tennis.core.flow.PointStep
+import io.github.renanleonellocastro.tennis.core.flow.Tone
 import io.github.renanleonellocastro.tennis.core.model.Ending
 import io.github.renanleonellocastro.tennis.core.model.MatchFormat
 import io.github.renanleonellocastro.tennis.core.model.MatchKind
@@ -85,9 +86,13 @@ class TennisFlowTest {
         val match = startMatch()
         match.menu.togglePause()
         assertTrue(match.menu.isPaused)
+        assertEquals(Tone.PAUSED, match.play.pointsTone(Player.OPPONENT))
         match.play.back()
         match.play.fault()
         assertFalse(match.play.isPaused)
+        assertEquals(Tone.OPPONENT, match.play.pointsTone(Player.OPPONENT))
+        assertEquals(Tone.ME, match.play.pointsTone(Player.ME))
+        assertEquals(listOf(Notice.GAME), fake.buzzes)
         assertTrue(match.session.engine.entries.isEmpty())
         match.play.openMenu()
         match.menu.togglePause()
@@ -106,6 +111,11 @@ class TennisFlowTest {
         assertEquals(1, match.session.engine.state.games(Player.OPPONENT))
         match.menu.undoGame()
         assertEquals(0, match.session.engine.state.games(Player.OPPONENT))
+        assertEquals(listOf(Notice.CHANGE_ENDS, Notice.GAME), fake.buzzes)
+        assertEquals(Notice.GAME, match.play.notice)
+        match.menu.undoGame()
+        assertEquals(2, fake.buzzes.size)
+        assertEquals(Screen.Match, flow.screen)
     }
 
     @Test
@@ -151,6 +161,9 @@ class TennisFlowTest {
         assertNull(flow.match)
         assertNull(fake.store.match)
         assertEquals("end", fake.calls.last())
+        assertEquals(Farewell.SAVED, flow.farewell)
+        flow.share.done()
+        assertNull(flow.farewell)
     }
 
     @Test
@@ -186,6 +199,7 @@ class TennisFlowTest {
         assertEquals(Screen.ConfirmDiscard, flow.screen)
         match.final.confirmDiscard()
         assertEquals(Screen.Home, flow.screen)
+        assertEquals(Farewell.DISCARDED, flow.farewell)
         assertFalse(flow.home.hasStoredMatch)
     }
 
@@ -196,10 +210,37 @@ class TennisFlowTest {
         assertTrue(restarted.home.hasStoredMatch)
         restarted.home.resumeMatch()
         assertEquals(1, restarted.match!!.session.engine.entries.size)
-        restarted.home.discardStoredMatch()
+        restarted.home.askDiscardStoredMatch()
+        assertEquals(Screen.ConfirmDiscardStored, restarted.screen)
+        restarted.home.backHome()
+        assertTrue(restarted.home.hasStoredMatch)
+        restarted.home.askDiscardStoredMatch()
+        restarted.home.confirmDiscardStoredMatch()
+        assertEquals(Farewell.DISCARDED, restarted.farewell)
         assertFalse(restarted.home.hasStoredMatch)
         restarted.home.resumeMatch()
         assertEquals(Screen.Home, restarted.screen)
+    }
+
+    @Test
+    fun `a watch without GPS records none, whatever the stored setup says`() {
+        flow.home.openSetup()
+        flow.setup.toggleGps()
+        assertTrue(flow.setup.hasGps)
+        fake.hasGps = false
+        assertFalse(flow.setup.hasGps)
+        flow.setup.start()
+        assertEquals(listOf("start gps=false"), fake.calls)
+        assertTrue(fake.settings.setup.usesGps)
+    }
+
+    @Test
+    fun `the about screen shows the version and goes back home`() {
+        flow.home.openAbout()
+        assertEquals(Screen.About, flow.screen)
+        assertEquals(FakePorts.VERSION, flow.home.version)
+        flow.home.backHome()
+        assertEquals(Screen.Home, flow.screen)
     }
 
     @Test

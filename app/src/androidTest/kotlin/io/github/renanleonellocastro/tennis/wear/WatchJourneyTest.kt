@@ -8,7 +8,9 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
@@ -19,6 +21,9 @@ import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.UiDevice
 import io.github.renanleonellocastro.tennis.wear.storage.PreferencesSettings
 import io.github.renanleonellocastro.tennis.wear.ui.MainActivity
+import io.github.renanleonellocastro.tennis.wear.ui.match.COURT_TAG
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -28,7 +33,8 @@ import java.io.File
 
 /**
  * End to end on a Wear OS emulator or watch, with the real Health Services:
- * a detailed match from setup to the share link, and a practice. With the
+ * a detailed match from setup to the share link, a practice and the about
+ * screen. With the
  * instrumentation argument screenshots=true it also saves the screens for the
  * docs (see scripts/screenshots.sh).
  */
@@ -83,6 +89,7 @@ class WatchJourneyTest {
         snap("02-setup")
         tap(R.string.setup_start)
         playDetailedGames()
+        endPauseWithTap()
         tap(R.string.key_more)
         snap("06-match-menu")
         tap(R.string.match_menu_end)
@@ -99,6 +106,7 @@ class WatchJourneyTest {
         tap(R.string.tag_kind)
         snap("10-tags")
         tap(R.string.final_save)
+        showsText(text(R.string.message_saved))
         snap("11-share")
         tap(R.string.share_show_code)
         snap("12-code")
@@ -108,14 +116,34 @@ class WatchJourneyTest {
     private fun playDetailedGames() {
         repeat(3) { winPointWith(R.string.label_me, R.string.ending_winner) }
         snap("03-match")
+        compose.onNodeWithTag(COURT_TAG).assertExists()
         tapHalf(R.string.label_opponent)
         snap("04-ending")
+        compose.onNode(hasText(text(R.string.ending_out))).assert(hasText(text(R.string.player_me)))
         tap(R.string.ending_out)
+        showsText(text(R.string.ending_out) + " " + text(R.string.player_me))
         snap("05-out-side")
         tap(R.string.out_wide_left)
         winPointWith(R.string.label_me, R.string.ending_ace)
         tap(R.string.key_fault)
+        showsText(SECOND_SERVE_MARK)
         tap(R.string.key_fault)
+    }
+
+    /** While paused, a tap on the score only ends the pause. */
+    private fun endPauseWithTap() {
+        tap(R.string.key_more)
+        tap(R.string.match_menu_pause)
+        val entries = graph.flow.match!!.session.engine.entries.size
+        tapHalf(R.string.label_me)
+        compose.waitForIdle()
+        assertFalse(graph.flow.match!!.play.isPaused)
+        assertEquals(entries, graph.flow.match!!.session.engine.entries.size)
+    }
+
+    private fun showsText(value: String) {
+        compose.waitForIdle()
+        compose.onNode(hasText(value)).assertExists()
     }
 
     private fun winPointWith(@StringRes player: Int, @StringRes ending: Int) {
@@ -128,6 +156,7 @@ class WatchJourneyTest {
         tap(R.string.home_practice)
         repeat(4) { tapHalf(R.string.practice_hit) }
         tapHalf(R.string.practice_miss)
+        showsText(PRACTICE_RATE)
         snap("13-practice")
         tap(R.string.practice_next)
         tapHalf(R.string.practice_hit)
@@ -136,6 +165,12 @@ class WatchJourneyTest {
         snap("14-practice-summary")
         tap(R.string.final_save)
         assertTrue(graph.flow.practice == null)
+    }
+
+    @Test
+    fun theAboutScreenShowsTheVersion() {
+        tap(R.string.home_about)
+        showsText(text(R.string.app_name) + " " + BuildConfig.VERSION_NAME)
     }
 
     /** Wear OS 3 (API 30) has no notification permission; granting it there fails. */
@@ -148,5 +183,7 @@ class WatchJourneyTest {
     private companion object {
         const val SETTLE_MILLIS = 1200L
         const val REPORT_PAGES = 6
+        const val SECOND_SERVE_MARK = "2"
+        const val PRACTICE_RATE = "80%"
     }
 }

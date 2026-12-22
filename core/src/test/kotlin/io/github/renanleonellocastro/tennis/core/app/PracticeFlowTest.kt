@@ -34,7 +34,17 @@ class PracticeFlowTest {
         assertEquals(2, practice.blockNumber)
         assertEquals(0, practice.hits)
         assertEquals(1, practice.misses)
+        assertEquals("0%", practice.rateText)
         assertEquals(listOf(Notice.POINT, Notice.POINT, Notice.UNDO, Notice.UNDO, Notice.POINT, Notice.GAME, Notice.POINT), fake.buzzes)
+    }
+
+    @Test
+    fun `the rate of the open block is empty before its first shot`() {
+        val practice = startPractice()
+        assertEquals("", practice.rateText)
+        repeat(3) { practice.hit() }
+        practice.miss()
+        assertEquals("75%", practice.rateText)
     }
 
     @Test
@@ -46,6 +56,7 @@ class PracticeFlowTest {
         assertTrue(practice.isPaused)
         practice.hit()
         assertEquals(0, practice.hits)
+        assertEquals(listOf(Notice.GAME), fake.buzzes)
         practice.togglePause()
         practice.togglePause()
         practice.miss()
@@ -77,8 +88,10 @@ class PracticeFlowTest {
         practice.backToSummary()
         practice.save()
         assertEquals(Screen.Share(fake.settings.lastLink!!), flow.screen)
+        assertEquals(Farewell.SAVED, flow.farewell)
         assertNull(flow.practice)
         startPractice().confirmDiscard()
         assertEquals(Screen.Home, flow.screen)
+        assertEquals(Farewell.DISCARDED, flow.farewell)
     }
 }

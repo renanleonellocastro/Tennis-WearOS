@@ -97,5 +97,8 @@
   "practice_next": "PracticeNext",
   "practice_menu_end": "PracticeMenuEnd",
   "end_practice_question": "EndPracticeQ",
-  "practice_total": "PracticeTotal"
+  "practice_total": "PracticeTotal",
+  "home_about": "MenuAbout",
+  "message_saved": "SavedMsg",
+  "message_discarded": "DiscardedMsg"
 }

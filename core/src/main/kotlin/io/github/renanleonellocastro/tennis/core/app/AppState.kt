@@ -14,11 +14,15 @@ class AppState(val ports: AppPorts, private val onChange: () -> Unit) {
         private set
     var activePractice: ActivePractice? = null
         private set
+    /** The goodbye of the session just closed, shown over the next screen until the screen changes again. */
+    var farewell: Farewell? = null
+        private set
     var setupDraft: MatchSetup = ports.settings.setup
     var tagsDraft: MatchTags = ports.settings.tags
 
-    fun show(next: Screen) {
+    fun show(next: Screen, farewell: Farewell? = null) {
         screen = next
+        this.farewell = farewell
         onChange()
     }
 
@@ -40,12 +44,12 @@ class AppState(val ports: AppPorts, private val onChange: () -> Unit) {
         show(Screen.Practice)
     }
 
-    /** Ends the exercise and forgets the session, then shows the next screen. */
-    fun closeSession(next: Screen = Screen.Home) {
+    /** Ends the exercise and forgets the session, then shows the next screen with the farewell. */
+    fun closeSession(next: Screen = Screen.Home, farewell: Farewell? = null) {
         ports.exercise.end()
         ports.matchStore.clear()
         activeMatch = null
         activePractice = null
-        show(next)
+        show(next, farewell)
     }
 }

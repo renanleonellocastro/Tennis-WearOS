@@ -1,5 +1,7 @@
 package io.github.renanleonellocastro.tennis.wear
 
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.renanleonellocastro.tennis.core.model.Ending
@@ -28,10 +30,12 @@ class DetailedPointTest {
         watch.tap("Start")
         watch.tapHalf("ME")
         watch.shows("Point ME")
+        watch.find("Ace").assert(hasText("Me"))
         watch.tap("Ace")
         watch.tapHalf("ME")
+        watch.find("Out").assert(hasText("Opponent"))
         watch.tap("Out")
-        watch.shows("Where?")
+        watch.shows("Out Opponent")
         watch.back()
         watch.tap("Out")
         watch.tap("Wide left")

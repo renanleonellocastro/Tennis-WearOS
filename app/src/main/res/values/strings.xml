@@ -100,13 +100,15 @@
     <string name="practice_menu_end">End practice</string>
     <string name="end_practice_question">End the practice?</string>
     <string name="practice_total">Total</string>
+    <string name="home_about">About</string>
+    <string name="message_saved">Saved!</string>
+    <string name="message_discarded">Discarded</string>
     <string name="home_resume_match">Resume match</string>
     <string name="home_discard_match">Discard match</string>
     <string name="home_last_report">Last report</string>
     <string name="notice_fault">Fault</string>
     <string name="notice_undo">Undone</string>
     <string name="notice_match_over">Match over</string>
-    <string name="out_title">Where?</string>
     <string name="share_title">Report ready</string>
     <string name="share_open_on_phone">Open on phone</string>
     <string name="share_sent">Check your phone</string>

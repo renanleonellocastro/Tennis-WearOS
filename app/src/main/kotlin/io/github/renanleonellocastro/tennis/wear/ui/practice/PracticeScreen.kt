@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.github.renanleonellocastro.tennis.core.app.PracticeActions
+import io.github.renanleonellocastro.tennis.core.flow.ServeMark
 import io.github.renanleonellocastro.tennis.wear.R
 import io.github.renanleonellocastro.tennis.wear.ui.common.HalfButton
 import io.github.renanleonellocastro.tennis.wear.ui.common.ScreenFrame
@@ -30,7 +31,7 @@ private fun PracticeHalves(practice: PracticeActions) {
     val hit = stringResource(R.string.practice_hit)
     val miss = stringResource(R.string.practice_miss)
     Row(Modifier.fillMaxSize()) {
-        HalfButton(hit, practice::hit) { PlayerScore(hit, practice.hits.toString(), false, TennisColors.Ball) }
-        HalfButton(miss, practice::miss) { PlayerScore(miss, practice.misses.toString(), false, TennisColors.Text) }
+        HalfButton(hit, practice::hit) { PlayerScore(hit, practice.hits.toString(), ServeMark.NONE, TennisColors.Ball) }
+        HalfButton(miss, practice::miss) { PlayerScore(miss, practice.misses.toString(), ServeMark.NONE, TennisColors.Text) }
     }
 }

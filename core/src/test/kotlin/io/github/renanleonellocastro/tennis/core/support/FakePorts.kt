@@ -13,6 +13,7 @@ class FakePorts(val time: FakeTime = FakeTime(), val store: MemoryStore = Memory
     val calls = mutableListOf<String>()
     val buzzes = mutableListOf<Notice>()
     val opened = mutableListOf<String>()
+    var hasGps = true
     val settings = object : SettingsStore {
         override var setup = MatchSetup()
         override var tags = MatchTags()
@@ -25,5 +26,9 @@ class FakePorts(val time: FakeTime = FakeTime(), val store: MemoryStore = Memory
         override fun end() { calls += "end" }
     }
 
-    fun ports(): AppPorts = AppPorts(exercise, { buzzes += it }, { opened += it }, settings, store, SessionFactory(time, store), "pt")
+    fun ports(): AppPorts = AppPorts(exercise, { buzzes += it }, { opened += it }, settings, store, SessionFactory(time, store), "pt", { hasGps }, VERSION)
+
+    companion object {
+        const val VERSION = "1.2.3"
+    }
 }

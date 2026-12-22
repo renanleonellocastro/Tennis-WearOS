@@ -6,6 +6,7 @@ import io.github.renanleonellocastro.tennis.core.app.Screen
 import io.github.renanleonellocastro.tennis.core.app.TennisFlow
 import io.github.renanleonellocastro.tennis.wear.R
 import io.github.renanleonellocastro.tennis.wear.ui.common.ConfirmScreen
+import io.github.renanleonellocastro.tennis.wear.ui.home.AboutScreen
 import io.github.renanleonellocastro.tennis.wear.ui.home.HomeScreen
 import io.github.renanleonellocastro.tennis.wear.ui.home.SetupScreen
 import io.github.renanleonellocastro.tennis.wear.ui.match.FinalScreen
@@ -25,6 +26,8 @@ import kotlin.reflect.KClass
 object ScreenRoutes {
     private val ROUTES: Map<KClass<out Screen>, @Composable (TennisFlow, Screen, () -> Unit) -> Unit> = mapOf(
         Screen.Home::class to { flow, _, onExit -> HomeScreen(flow.home, onExit) },
+        Screen.About::class to { flow, _, _ -> AboutScreen(flow.home) },
+        Screen.ConfirmDiscardStored::class to { flow, _, _ -> ConfirmDiscardStored(flow) },
         Screen.Setup::class to { flow, _, _ -> SetupScreen(flow.setup) },
         Screen.Match::class to { flow, _, _ -> MatchScreen(checkNotNull(flow.match).play) },
         Screen.MatchMenu::class to { flow, _, _ -> MatchMenuScreen(checkNotNull(flow.match).menu) },
@@ -49,6 +52,10 @@ object ScreenRoutes {
         val menu = checkNotNull(flow.match).menu
         ConfirmScreen(stringResource(R.string.end_match_question), menu::confirmEnd, menu::back)
     }
+
+    @Composable
+    private fun ConfirmDiscardStored(flow: TennisFlow) =
+        ConfirmScreen(stringResource(R.string.discard_question), flow.home::confirmDiscardStoredMatch, flow.home::backHome)
 
     /** Discarding asks the same question after a match and after a practice. */
     @Composable

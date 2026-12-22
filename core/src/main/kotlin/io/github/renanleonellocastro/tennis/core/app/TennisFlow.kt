@@ -15,6 +15,7 @@ class TennisFlow(ports: AppPorts, onChange: () -> Unit) {
     val screen: Screen get() = state.screen
     val match: ActiveMatch? get() = state.activeMatch
     val practice: ActivePractice? get() = state.activePractice
+    val farewell: Farewell? get() = state.farewell
 
     fun onReading(reading: ExerciseReading) = state.onReading(reading)
 }

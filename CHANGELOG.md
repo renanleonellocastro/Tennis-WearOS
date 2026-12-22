@@ -18,6 +18,16 @@ It is not published on Google Play yet (see
 * Detailed points: ace, winner, net and out, with the out side (long, wide
   left, wide right, own side) seen by the player who hit it.
 * Practice mode with hits and misses in blocks.
+* Parity with the Garmin app: a mini court with the serve side and the end
+  of each player, a **2** on the serve ball during a second serve, **Change
+  ends** kept until the next entry and the other notices shown for 4
+  seconds, the point at stake in the color of its holder, an amber score
+  while paused, a vibration when a tap ends a pause, the game notice after a
+  score fix, the hitter of the last ball under each ending and in the out
+  question, **Saved!** and **Discarded** messages, a confirmation before
+  discarding a stored match, the success rate of the open practice block,
+  no GPS row on watches without GPS, and an **About** screen with the
+  version.
 * Statistics on the watch: score, serve, point endings, pressure, time and
   body pages.
 * Health Services: heart rate, calories, steps, distance and optional GPS in

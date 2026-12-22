@@ -100,13 +100,15 @@
     <string name="practice_menu_end">Beenden</string>
     <string name="end_practice_question">Training beenden?</string>
     <string name="practice_total">Gesamt</string>
+    <string name="home_about">Info</string>
+    <string name="message_saved">Gespeichert!</string>
+    <string name="message_discarded">Verworfen</string>
     <string name="home_resume_match">Match fortsetzen</string>
     <string name="home_discard_match">Match verwerfen</string>
     <string name="home_last_report">Letzter Bericht</string>
     <string name="notice_fault">Fehler</string>
     <string name="notice_undo">Rückgängig</string>
     <string name="notice_match_over">Match vorbei</string>
-    <string name="out_title">Wohin?</string>
     <string name="share_title">Bericht fertig</string>
     <string name="share_open_on_phone">Auf dem Handy öffnen</string>
     <string name="share_sent">Schau aufs Handy</string>
