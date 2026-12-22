@@ -3,6 +3,7 @@ package io.github.renanleonellocastro.tennis.wear
 import android.Manifest
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -34,12 +35,7 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class WatchJourneyTest {
     @get:Rule
-    val permissions: GrantPermissionRule = GrantPermissionRule.grant(
-        Manifest.permission.BODY_SENSORS,
-        Manifest.permission.ACTIVITY_RECOGNITION,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-        Manifest.permission.POST_NOTIFICATIONS,
-    )
+    val permissions: GrantPermissionRule = GrantPermissionRule.grant(*runtimePermissions())
 
     @get:Rule
     val compose = createEmptyComposeRule()
@@ -140,6 +136,13 @@ class WatchJourneyTest {
         snap("14-practice-summary")
         tap(R.string.final_save)
         assertTrue(graph.flow.practice == null)
+    }
+
+    /** Wear OS 3 (API 30) has no notification permission; granting it there fails. */
+    private fun runtimePermissions(): Array<String> {
+        val body = listOf(Manifest.permission.BODY_SENSORS, Manifest.permission.ACTIVITY_RECOGNITION, Manifest.permission.ACCESS_FINE_LOCATION)
+        val notifications = listOf(Manifest.permission.POST_NOTIFICATIONS).filter { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU }
+        return (body + notifications).toTypedArray()
     }
 
     private companion object {
