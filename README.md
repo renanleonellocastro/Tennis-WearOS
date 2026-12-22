@@ -1,3 +1,206 @@
-# Tennis for Wear OS
+<div align="center">
 
-Work in progress: a port of [Tennis](https://github.com/renanleonellocastro/Tennis) to Wear OS.
+<img src="docs/store/icon-512.png" alt="Tennis logo" width="96"/>
+
+# 🎾 Tennis for Wear OS
+
+**Score, point endings and match stats for your tennis, on Wear OS watches.**
+
+Keep the score on your wrist with one tap per point, note how every point
+ended, record heart rate and GPS, then open a full visual report of the
+match on your phone and share it with your opponent.
+
+[![CI](https://github.com/renanleonellocastro/Tennis-WearOS/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffaa00.svg)](LICENSE)
+[![Wear OS](https://img.shields.io/badge/Wear%20OS-3%20or%20newer-4285f4)](https://wearos.google.com/)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-aaff00)](docs/QUALITY.md)
+[![Languages](https://img.shields.io/badge/languages-6-ff5500)](#-languages)
+[![Web report](https://img.shields.io/badge/web%20report-open-aaff00)](https://renanleonellocastro.github.io/Tennis/)
+[![Garmin version](https://img.shields.io/badge/also%20on-Garmin-007cc3)](https://github.com/renanleonellocastro/Tennis)
+
+<img src="docs/store/feature-en.png" alt="Tennis: score and match stats on Wear OS" width="820"/>
+
+[Screenshots](#-screenshots) •
+[Features](#-features) •
+[Your stats](#-get-your-stats) •
+[Controls](#-controls) •
+[Build](#-build-from-source) •
+[Data and privacy](#-data-and-privacy)
+
+</div>
+
+---
+
+## 📷 Screenshots
+
+<div align="center">
+
+| Live score | How it ended | Where it went | Match menu | Final score |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/images/en/03-match.png" width="150"/> | <img src="docs/images/en/04-ending.png" width="150"/> | <img src="docs/images/en/05-out-side.png" width="150"/> | <img src="docs/images/en/06-match-menu.png" width="150"/> | <img src="docs/images/en/07-final.png" width="150"/> |
+
+| Serve stats | Tags | Share | QR code | Practice |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/images/en/09-report-serve.png" width="150"/> | <img src="docs/images/en/10-tags.png" width="150"/> | <img src="docs/images/en/11-share.png" width="150"/> | <img src="docs/images/en/12-code.png" width="150"/> | <img src="docs/images/en/13-practice.png" width="150"/> |
+
+<sub>Wear OS large round emulator, in English, with a made up match. The same screens in Portuguese are in <a href="docs/images/pt">docs/images/pt</a>.</sub>
+
+</div>
+
+## ✨ Features
+
+- 🎾 **Live scoring**: tap the left half for your point, the right half
+  for the opponent's. Game points in large digits, the sets above and a
+  dot over the server.
+- ⚡ **Endings in one tap**: in detailed mode the next screen asks how the
+  point ended: **Out**, **Net**, **Winner**, and **Ace** when the winner
+  served.
+- 📍 **Where the ball went**: after **Out**, one more tap says long, wide
+  left, wide right or own side, seen by the player who hit it.
+- 🎯 **Serve faults with one tap**: the first **FAULT** marks a second
+  serve, the second one is a double fault and the point goes to the
+  receiver.
+- 🏆 **Five formats**: best of 3 sets, 2 sets plus a 10 point match tie
+  break, 1 set, pro set to 8 games, or a tie break only. No advantage is a
+  switch.
+- 🔔 **Big moments**: **BREAK POINT**, **SET POINT** and **MATCH POINT**
+  labels, a notice at each game, set and change of ends, and a different
+  vibration for a point, a fault, an undo and a game.
+- ↩️ **Undo and fix**: a swipe to the right (or **UNDO**) takes back the
+  last entry; the menu can undo a game or give one to either player. A
+  match cut short by the app closing can be resumed.
+- 📊 **Stats on the watch**: score, serve, point endings, pressure, time and
+  body pages for both players, right after the match.
+- 🏋️ **Practice mode**: count hits and misses in blocks, with the success
+  rate of each block.
+- ❤️ **Health Services**: heart rate, calories, steps, distance and
+  optional GPS, recorded as a tennis exercise, also with the screen off.
+- 🗺️ **Web report**: the same free report as the Garmin app, with more
+  than 20 cards, opened on your phone with one tap.
+- 🌍 **6 languages** following the watch: English, Português, Español,
+  Français, Deutsch, Italiano.
+
+## 📈 Get your stats
+
+There is no file to export. At the end of a match:
+
+1. Tap **Save**, pick the surface and the type of match if you like, and
+   tap **Save** again.
+2. Tap **Open on phone**: the report opens in the browser of the paired
+   phone. No phone nearby? **Show QR code** shows the link as a code that
+   any phone camera can open.
+3. On the phone, type the names of the players if you like and share the
+   link with your opponent. It opens in any browser, with no app.
+
+The link is the same one the
+[web report](https://renanleonellocastro.github.io/Tennis/) makes for the
+Garmin app, so both apps share one report. **Last report** on the home
+screen opens the link of the last saved match again.
+
+## 🎮 Controls
+
+| What you want | How |
+|---|---|
+| Point for me | Tap the left half |
+| Point for the opponent | Tap the right half |
+| Serve fault | Tap **FAULT**, or the first extra button |
+| Undo | Swipe to the right, tap **UNDO**, or the second extra button |
+| Match menu (pause, fix the score, end) | Tap **MORE** |
+| Scroll a list | Swipe, or turn the crown or bezel |
+
+The full guide is in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+
+## ⌚ Supported watches
+
+Any Wear OS 3 or newer watch (Android 11, API 30, and up): Pixel Watch,
+Galaxy Watch 4 and newer, and the other Wear OS watches. The screens are
+made for round faces and also work on square ones. Heart rate, steps and GPS
+are used when the watch has them. Version 1 is for singles.
+
+## 🌍 Languages
+
+| | Language | |
+|---|---|---|
+| 🇺🇸 | English | default |
+| 🇧🇷 | Português | |
+| 🇪🇸 | Español | |
+| 🇫🇷 | Français | |
+| 🇩🇪 | Deutsch | |
+| 🇮🇹 | Italiano | |
+
+The app follows the watch language, with the same texts as the Garmin app.
+The web report speaks English and Brazilian Portuguese.
+
+## 🔒 Data and privacy
+
+- **No accounts, no ads, no tracking.** The app has no internet permission.
+- **Your data stays yours.** The match in progress lives on the watch and
+  is never backed up to the cloud. A saved match lives only inside its
+  report link.
+- **The report runs in your browser.** The link carries the report itself,
+  after the `#`, which browsers never send to a server. Court positions in
+  a link are in meters relative to the court, never GPS coordinates.
+- **Permissions**: body sensors and physical activity for heart rate,
+  calories and steps; location only to draw where you stood when GPS is on
+  in the setup; notifications for the notice that a match is recording.
+  Saying no to any of them still lets you keep score.
+- **GPS is approximate.** A watch GPS is off by 3 to 5 meters, so the court
+  map shows regions, not exact spots.
+
+## 📖 Documentation
+
+* [User guide](docs/USER_GUIDE.md): a match, a practice, the menus and
+  the report.
+* [Quality bar](docs/QUALITY.md) and [testing](docs/TESTING.md): the
+  rules every change follows and how they are checked.
+* [Store listing](docs/STORE_LISTING.md) and
+  [release checklist](docs/RELEASE_CHECKLIST.md): the Google Play texts and
+  the publishing steps.
+
+## 🛠 Build from source
+
+You need JDK 17, the Android SDK, Node 22 or later and Python 3. The one
+time setup is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+```bash
+make check         # every local gate: strings, code rules, lint, tests at 100% coverage, builds
+make test          # unit and integration tests
+make e2e           # end to end tests on a running Wear OS emulator or watch
+make screenshots   # the screens in English and Portuguese, into docs/images
+```
+
+To try it on a watch with adb debugging on, run `./gradlew :app:installDebug`.
+
+Project layout:
+
+* `core/`: everything that is not Android, in plain Kotlin: the rules of
+  tennis, statistics, the match and practice sessions, the report pages,
+  the share link and the actions of every screen
+* `app/`: the Wear OS app: Compose screens over the core, and the adapters
+  to Health Services, storage, vibration and the paired phone
+* `quality/`: the code rules gate (functions of at most 10 lines, one class
+  per file)
+* `tests/viewer/`: the contract test that reads the watch's link with the
+  web viewer's own JavaScript
+* `scripts/`: string import from the Garmin app, screenshots and store
+  images
+
+## 🤝 Contributing
+
+Ideas and feedback are welcome: open an
+[issue](https://github.com/renanleonellocastro/Tennis-WearOS/issues). To
+change the code, read [CONTRIBUTING.md](CONTRIBUTING.md) first. Every change
+passes `make check`; the bar is in [docs/QUALITY.md](docs/QUALITY.md).
+
+## 👨‍👩‍👧 Same family as Tennis for Garmin
+
+This is the Wear OS sibling of
+[Tennis](https://github.com/renanleonellocastro/Tennis) for Garmin watches:
+the same rules, the same point log, the same texts and the same web report.
+
+## 📄 License
+
+[MIT](LICENSE). Free to use, modify and distribute. If it helps your game,
+a ⭐ on the repo is a nice way to say thanks.
+
+<sub>Wear OS, Google Play, Pixel and Android are trademarks of Google LLC. Galaxy Watch is a trademark of Samsung Electronics. Garmin is a trademark of Garmin Ltd. This project is not affiliated with any of them.</sub>
