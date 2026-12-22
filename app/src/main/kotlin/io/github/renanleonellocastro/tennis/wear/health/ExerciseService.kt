@@ -65,7 +65,8 @@ class ExerciseService : Service() {
         }
 
         fun stop(context: Context) {
-            context.stopService(Intent(context, ExerciseService::class.java))
+            val service = Intent(context, ExerciseService::class.java)
+            context.stopService(service)
         }
     }
 }

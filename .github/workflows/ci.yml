@@ -27,9 +27,18 @@ jobs:
         run: make check
 
   e2e:
-    name: End to end on a Wear OS emulator
+    name: End to end on Wear OS API ${{ matrix.api-level }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The lowest supported version (Wear OS 3) and a recent one.
+          - api-level: 30
+            arch: x86
+          - api-level: 33
+            arch: x86_64
     steps:
       - uses: actions/checkout@v4
 
@@ -49,9 +58,9 @@ jobs:
       - name: Run the end to end suite (make e2e)
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: ${{ matrix.api-level }}
           target: android-wear
-          arch: x86_64
+          arch: ${{ matrix.arch }}
           profile: wearos_large_round
           disable-animations: true
           script: |

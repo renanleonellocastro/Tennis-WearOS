@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace = "io.github.renanleonellocastro.tennis.wear"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.renanleonellocastro.tennis.wear"
         minSdk = 30
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
