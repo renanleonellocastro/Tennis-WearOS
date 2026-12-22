@@ -135,3 +135,9 @@ Made by `make store-graphics` from the screenshots of `make screenshots`:
   report link the player chooses to open or share.
 * Health permissions declaration: body sensors and physical activity are
   used only to show and report the player's own match.
+* Health Connect declaration (phone app): write only, no read. Data types:
+  exercise, exercise route, heart rate, total calories burned, steps and
+  distance. Use: save the player's own tennis match or practice when the
+  player taps **Save to Health Connect** on the watch. The privacy policy
+  shown in Health Connect is the in app screen of `PrivacyActivity`; the
+  same text goes in the policy URL of the listing.

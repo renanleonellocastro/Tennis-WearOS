@@ -12,6 +12,7 @@ import io.github.renanleonellocastro.tennis.core.model.Surface
 import io.github.renanleonellocastro.tennis.core.session.ExerciseReading
 import io.github.renanleonellocastro.tennis.core.share.ShareLink
 import io.github.renanleonellocastro.tennis.core.support.FakePorts
+import io.github.renanleonellocastro.tennis.core.workout.WorkoutLink
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -156,6 +157,7 @@ class TennisFlowTest {
         val link = fake.settings.lastLink!!
         assertEquals(Screen.Share(link), flow.screen)
         assertTrue(link.startsWith(ShareLink.VIEWER_URL + ShareLink.FRAGMENT_PREFIX))
+        assertEquals(Surface.CLAY, WorkoutLink.parse(flow.share.workout)!!.tags.surface)
         assertEquals(Surface.CLAY, fake.settings.tags.surface)
         assertEquals(MatchKind.MATCH, fake.settings.tags.kind)
         assertNull(flow.match)
@@ -167,15 +169,24 @@ class TennisFlowTest {
     }
 
     @Test
+    fun `a session without a workout forgets the workout of the one before`() {
+        fake.settings.lastWorkout = "older"
+        AppState(fake.ports()) {}.closeWithReport("link", null)
+        assertNull(fake.settings.lastWorkout)
+        assertEquals("link", fake.settings.lastLink)
+    }
+
+    @Test
     fun `the share screen opens the link on the phone or as a code`() {
         flow.share.openOnPhone("link")
+        flow.share.saveWorkout("workout")
         flow.share.showCode("link")
         assertEquals(Screen.Code("link"), flow.screen)
         flow.share.backToShare("link")
         assertEquals(Screen.Share("link"), flow.screen)
         flow.share.done()
         assertEquals(Screen.Home, flow.screen)
-        assertEquals(listOf("link"), fake.opened)
+        assertEquals(listOf("link", "workout"), fake.opened)
     }
 
     @Test

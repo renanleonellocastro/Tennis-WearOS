@@ -45,11 +45,20 @@ with adb debugging on. These are the points the emulator cannot show:
 * [ ] **Resume**: force stop the app in the middle of a match, open it
       again and tap **Resume match**.
 
+* [ ] **Save to Health Connect**: with the phone app installed
+      (`./gradlew :phone:installRelease`), the phone asks for permission
+      once and the match shows in Health Connect as a tennis exercise with
+      laps, route (GPS on), heart rate, calories, steps and distance.
+
 ## 4. Store listing
 
 * [ ] Copy the texts and images from [STORE_LISTING.md](STORE_LISTING.md).
 * [ ] Fill the data safety form and the health permissions declaration as
       written there.
+* [ ] Upload the phone app bundle (`./gradlew :phone:bundleRelease`) to the
+      same listing as the watch app (same application id), and fill the
+      Health Connect declaration for its six write permissions, as written
+      in STORE_LISTING.md.
 * [ ] Content rating questionnaire: no user content, no ads.
 * [ ] Upload the bundle to the closed test track, add the testers, and
       after 14 days promote it to production.

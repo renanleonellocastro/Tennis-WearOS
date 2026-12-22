@@ -1,7 +1,7 @@
 # Quality bar
 
-These rules apply to all production code: `core/src/main`, `app/src/main`
-and `quality/src/main`. Tests and generated files are out of scope, but
+These rules apply to all production code: `core/src/main`, `app/src/main`,
+`phone/src/main` and `quality/src/main`. Tests and generated files are out of scope, but
 test helpers follow the same naming rules.
 
 ## Rules
@@ -34,7 +34,7 @@ test helpers follow the same naming rules.
 1. `make strings-check`: the string files are exactly what the import from
    the Garmin catalogs writes.
 2. `make gate`: the `quality` module checks the 10 line limit and one class
-   per file over the three production folders. There is no baseline and no
+   per file over the four production folders. There is no baseline and no
    exception list.
 3. `make lint`: Android lint with warnings as errors. Only the checks for
    newer library versions are off, because versions are pinned on purpose.
@@ -48,7 +48,10 @@ test helpers follow the same naming rules.
      counted. The `health` package (Health Services and the foreground
      service) needs a real watch or emulator, so the end to end suite covers
      it instead.
-5. `make build`: the debug and the minified release build.
+   * `phone`: Robolectric tests at **100% line** coverage, with a fake Health
+     Connect. The `health` package (the Health Connect adapter) needs a phone
+     with Health Connect, so the phone end to end suite covers it.
+5. `make build`: the debug and the minified release builds of both apps.
 
 CI runs `make check` and the end to end suite on a Wear OS emulator on every
 pull request.

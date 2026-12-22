@@ -50,6 +50,10 @@ make e2e
 | `app/.../wear/device`, `app/.../wear/storage` | Clock, vibration, the paired phone and the stored settings and match |
 | `app/src/test` | Robolectric tests of the screens and adapters |
 | `app/src/androidTest` | The end to end suite on an emulator or a watch, which also takes the screenshots |
+| `core/.../workout` | The workout of a session and its `tenniswear://` link to the phone app |
+| `phone/src/main/kotlin/.../phone` | The phone app: the save screen and the privacy screen |
+| `phone/.../phone/save` | The save flow and the Health Connect records of a workout |
+| `phone/.../phone/health` | The Health Connect adapter (covered by the phone end to end suite) |
 | `quality/` | The code rules gate and its tests |
 | `tests/viewer/` | The script that reads a watch link with the web viewer's code |
 | `scripts/` | String import, screenshots and store images |

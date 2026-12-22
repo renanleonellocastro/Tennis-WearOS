@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="close">Chiudi</string>
+    <string name="title_match">Partita di tennis %1$s</string>
+    <string name="title_practice">Allenamento di tennis</string>
+    <string name="surface_clay">Terra rossa</string>
+    <string name="surface_hard">Cemento</string>
+    <string name="surface_grass">Erba</string>
+    <string name="kind_match">Partita</string>
+    <string name="kind_friendly">Amichevole</string>
+    <string name="status_how_to">Salva una partita o un allenamento sull’orologio e tocca Salva in Health Connect. Viene salvato qui come esercizio di tennis.</string>
+    <string name="status_saving">Salvataggio in Health Connect…</string>
+    <string name="status_saved">Salvato in Health Connect.</string>
+    <string name="status_unavailable">Health Connect non è pronto su questo telefono. Installalo o aggiornalo da Google Play, poi riprova dall’orologio.</string>
+    <string name="status_denied">Per salvare, consenti a Tennis di scrivere esercizi in Health Connect, poi riprova dall’orologio.</string>
+    <string name="status_failed">Health Connect non l’ha salvato. Riprova dall’orologio.</string>
+    <string name="privacy_title">Tennis e i tuoi dati sanitari</string>
+    <string name="privacy_text">Tennis scrive solo in Health Connect, e solo quando tocchi Salva in Health Connect sull’orologio: l’esercizio di tennis con un giro per set o blocco, il percorso quando il GPS era attivo, e il battito, le calorie, i passi e la distanza misurati dall’orologio. Non legge mai i tuoi dati sanitari. L’app non ha accesso a internet, account, pubblicità né tracciamento, e nulla lascia il tuo telefono. Puoi cambiare questi permessi o eliminare i dati in qualsiasi momento in Health Connect.</string>
+</resources>

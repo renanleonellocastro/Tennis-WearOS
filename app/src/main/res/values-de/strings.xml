@@ -112,6 +112,7 @@
     <string name="share_title">Bericht fertig</string>
     <string name="share_open_on_phone">Auf dem Handy öffnen</string>
     <string name="share_sent">Schau aufs Handy</string>
+    <string name="share_health_connect">In Health Connect speichern</string>
     <string name="share_show_code">QR Code zeigen</string>
     <string name="share_too_long">Zu lang für einen Code. Öffne ihn auf dem Handy.</string>
     <string name="share_done">Fertig</string>

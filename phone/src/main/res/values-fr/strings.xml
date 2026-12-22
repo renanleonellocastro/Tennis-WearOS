@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="close">Fermer</string>
+    <string name="title_match">Match de tennis %1$s</string>
+    <string name="title_practice">Entraînement de tennis</string>
+    <string name="surface_clay">Terre battue</string>
+    <string name="surface_hard">Surface dure</string>
+    <string name="surface_grass">Gazon</string>
+    <string name="kind_match">Match</string>
+    <string name="kind_friendly">Amical</string>
+    <string name="status_how_to">Enregistrez un match ou un entraînement sur la montre, puis touchez Enregistrer dans Health Connect. Il est enregistré ici comme un exercice de tennis.</string>
+    <string name="status_saving">Enregistrement dans Health Connect…</string>
+    <string name="status_saved">Enregistré dans Health Connect.</string>
+    <string name="status_unavailable">Health Connect n’est pas prêt sur ce téléphone. Installez le ou mettez le à jour depuis Google Play, puis réessayez depuis la montre.</string>
+    <string name="status_denied">Pour enregistrer, autorisez Tennis à écrire des exercices dans Health Connect, puis réessayez depuis la montre.</string>
+    <string name="status_failed">Health Connect ne l’a pas enregistré. Réessayez depuis la montre.</string>
+    <string name="privacy_title">Tennis et vos données de santé</string>
+    <string name="privacy_text">Tennis écrit seulement dans Health Connect, et seulement quand vous touchez Enregistrer dans Health Connect sur la montre : l’exercice de tennis avec un tour par set ou par bloc, le parcours quand le GPS était activé, et la fréquence cardiaque, les calories, les pas et la distance mesurés par la montre. Il ne lit jamais vos données de santé. L’app n’a ni accès à internet, ni compte, ni publicité, ni suivi, et rien ne quitte votre téléphone. Vous pouvez changer ces autorisations ou supprimer les données à tout moment dans Health Connect.</string>
+</resources>

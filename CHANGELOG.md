@@ -34,6 +34,12 @@ It is not published on Google Play yet (see
   a tennis exercise, kept alive by a foreground service.
 * The share link of the web report, the same JSON text the viewer of the
   Garmin app writes, opened on the paired phone or shown as a QR code.
+* Health Connect: **Save to Health Connect** sends the match or practice to
+  a small phone app (`phone/`) that saves it as a tennis exercise with one
+  lap per set or block, the route, heart rate, calories, steps and distance.
+* Targets Android 15 (API 35), the level Google Play asks of new Wear OS apps
+  from August 31 2026, and still runs on Wear OS 3 (API 30); the end to end
+  suite runs at both ends.
 * Six languages with the texts of the Garmin app: English, Portuguese,
   Spanish, French, German and Italian.
 * Quality: 100% line and branch coverage of the core and the code rules

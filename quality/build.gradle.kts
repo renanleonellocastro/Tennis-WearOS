@@ -24,7 +24,7 @@ tasks.test {
 
 tasks.named<JavaExec>("run") {
     workingDir = rootProject.projectDir
-    args("core/src/main/kotlin", "app/src/main/kotlin", "quality/src/main/kotlin")
+    args("core/src/main/kotlin", "app/src/main/kotlin", "phone/src/main/kotlin", "quality/src/main/kotlin")
 }
 
 kover {

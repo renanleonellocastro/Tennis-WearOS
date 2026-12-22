@@ -154,6 +154,8 @@ class MatchFlowTest {
         watch.tap("Open on phone")
         watch.shows("Check your phone")
         assertTrue(watch.app.opened.single().startsWith("https://renanleonellocastro.github.io/Tennis/#r="))
+        watch.tap("Save to Health Connect")
+        assertTrue(watch.app.opened.last().startsWith("tenniswear://workout#w="))
         watch.tap("Show QR code")
         watch.back()
         watch.tap("Done")

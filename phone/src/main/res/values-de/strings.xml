@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="close">Schließen</string>
+    <string name="title_match">Tennismatch %1$s</string>
+    <string name="title_practice">Tennistraining</string>
+    <string name="surface_clay">Sand</string>
+    <string name="surface_hard">Hartplatz</string>
+    <string name="surface_grass">Rasen</string>
+    <string name="kind_match">Match</string>
+    <string name="kind_friendly">Freundschaftsspiel</string>
+    <string name="status_how_to">Speichere ein Match oder ein Training auf der Uhr und tippe auf In Health Connect speichern. Es wird hier als Tennistraining gespeichert.</string>
+    <string name="status_saving">Wird in Health Connect gespeichert…</string>
+    <string name="status_saved">In Health Connect gespeichert.</string>
+    <string name="status_unavailable">Health Connect ist auf diesem Handy nicht bereit. Installiere oder aktualisiere es über Google Play und versuche es dann erneut von der Uhr.</string>
+    <string name="status_denied">Erlaube Tennis zum Speichern, Training in Health Connect zu schreiben, und versuche es dann erneut von der Uhr.</string>
+    <string name="status_failed">Health Connect hat es nicht gespeichert. Versuche es erneut von der Uhr.</string>
+    <string name="privacy_title">Tennis und deine Gesundheitsdaten</string>
+    <string name="privacy_text">Tennis schreibt nur in Health Connect, und nur wenn du auf der Uhr auf In Health Connect speichern tippst: das Tennistraining mit einer Runde pro Satz oder Block, die Route bei eingeschaltetem GPS sowie Puls, Kalorien, Schritte und Strecke, wie von der Uhr gemessen. Es liest nie deine Gesundheitsdaten. Die App hat keinen Internetzugang, kein Konto, keine Werbung und kein Tracking, und nichts verlässt dein Handy. Du kannst diese Berechtigungen jederzeit in Health Connect ändern oder die Daten löschen.</string>
+</resources>

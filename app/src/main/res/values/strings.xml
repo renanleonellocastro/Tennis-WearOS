@@ -112,6 +112,7 @@
     <string name="share_title">Report ready</string>
     <string name="share_open_on_phone">Open on phone</string>
     <string name="share_sent">Check your phone</string>
+    <string name="share_health_connect">Save to Health Connect</string>
     <string name="share_show_code">Show QR code</string>
     <string name="share_too_long">Too long for a code. Open it on the phone.</string>
     <string name="share_done">Done</string>

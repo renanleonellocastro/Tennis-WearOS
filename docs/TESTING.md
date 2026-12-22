@@ -41,6 +41,14 @@ With `-e screenshots true` the same suite saves each screen;
 `make screenshots` runs it in English and Portuguese and pulls the images
 into `docs/images`.
 
+`HealthConnectJourneyTest` (`make e2e-phone`) runs the phone app on an
+Android 14 or newer emulator with the real Health Connect: it opens a workout
+link as the watch does, then reads back the tennis exercise, its laps and
+route, the heart rate and the steps, and checks that saving twice keeps one
+copy. CI runs it on an API 35 phone emulator. The watch suite checks the
+other half: after a real match, **Save to Health Connect** sends a workout
+link that holds the match and its laps.
+
 ## What only a real watch shows
 
 See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md): vibration patterns, heart

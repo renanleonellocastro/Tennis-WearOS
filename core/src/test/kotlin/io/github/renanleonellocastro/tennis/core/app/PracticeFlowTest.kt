@@ -89,6 +89,7 @@ class PracticeFlowTest {
         practice.save()
         assertEquals(Screen.Share(fake.settings.lastLink!!), flow.screen)
         assertEquals(Farewell.SAVED, flow.farewell)
+        assertEquals(fake.settings.lastWorkout!!, flow.share.workout)
         assertNull(flow.practice)
         startPractice().confirmDiscard()
         assertEquals(Screen.Home, flow.screen)

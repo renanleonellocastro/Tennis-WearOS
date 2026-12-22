@@ -5,6 +5,8 @@ import io.github.renanleonellocastro.tennis.core.model.MatchTags
 import io.github.renanleonellocastro.tennis.core.session.ExerciseReading
 import io.github.renanleonellocastro.tennis.core.session.MatchSession
 import io.github.renanleonellocastro.tennis.core.session.PracticeSession
+import io.github.renanleonellocastro.tennis.core.workout.Workout
+import io.github.renanleonellocastro.tennis.core.workout.WorkoutLink
 
 /** The state the actions share: the screen, the session in progress and the drafts of the setup and tags. */
 class AppState(val ports: AppPorts, private val onChange: () -> Unit) {
@@ -42,6 +44,13 @@ class AppState(val ports: AppPorts, private val onChange: () -> Unit) {
         activePractice = ActivePractice(this, session)
         ports.exercise.start(usesGps = false)
         show(Screen.Practice)
+    }
+
+    /** Remembers the links of a saved session, ends it and shows where to open its report. */
+    fun closeWithReport(link: String, workout: Workout?) {
+        ports.settings.lastLink = link
+        ports.settings.lastWorkout = workout?.let(WorkoutLink::of)
+        closeSession(Screen.Share(link), Farewell.SAVED)
     }
 
     /** Ends the exercise and forgets the session, then shows the next screen with the farewell. */

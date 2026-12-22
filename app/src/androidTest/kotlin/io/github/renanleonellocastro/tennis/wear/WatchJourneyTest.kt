@@ -19,6 +19,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import androidx.test.uiautomator.UiDevice
+import io.github.renanleonellocastro.tennis.core.workout.WorkoutKind
+import io.github.renanleonellocastro.tennis.core.workout.WorkoutLink
 import io.github.renanleonellocastro.tennis.wear.storage.PreferencesSettings
 import io.github.renanleonellocastro.tennis.wear.ui.MainActivity
 import io.github.renanleonellocastro.tennis.wear.ui.match.COURT_TAG
@@ -108,9 +110,19 @@ class WatchJourneyTest {
         tap(R.string.final_save)
         showsText(text(R.string.message_saved))
         snap("11-share")
+        tap(R.string.share_health_connect)
+        compose.onNode(hasText(text(R.string.share_sent))).assertExists()
         tap(R.string.share_show_code)
         snap("12-code")
         assertTrue(PreferencesSettings(context).lastLink!!.startsWith("https://renanleonellocastro.github.io/Tennis/#r="))
+        assertSavedWorkout()
+    }
+
+    /** The workout of the match, with its score and one lap per set, waits for the phone. */
+    private fun assertSavedWorkout() {
+        val workout = WorkoutLink.parse(PreferencesSettings(context).lastWorkout)!!
+        assertEquals(WorkoutKind.MATCH, workout.kind)
+        assertTrue(workout.laps.isNotEmpty())
     }
 
     private fun playDetailedGames() {
