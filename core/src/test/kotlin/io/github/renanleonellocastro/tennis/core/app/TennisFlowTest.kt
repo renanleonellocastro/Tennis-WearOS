@@ -61,6 +61,7 @@ class TennisFlowTest {
         match.play.back()
         assertEquals(listOf(Notice.POINT, Notice.FAULT, Notice.UNDO), fake.buzzes)
         assertEquals(Notice.UNDO, match.play.notice)
+        assertEquals(3, match.play.noticeSerial)
         repeat(2) { match.play.back() }
         assertEquals(4, fake.buzzes.size)
         assertTrue(changes > 0)
@@ -113,6 +114,8 @@ class TennisFlowTest {
         match.winGames(Player.ME, 6)
         assertEquals(Screen.Final, flow.screen)
         assertEquals(Notice.MATCH_OVER, fake.buzzes.last())
+        assertEquals(Player.ME, match.final.winner)
+        assertEquals("6-0", match.final.score)
         assertTrue(match.session.isPaused)
         match.final.backToMatch()
         assertEquals(Screen.Match, flow.screen)
@@ -213,7 +216,8 @@ class TennisFlowTest {
         flow.onReading(ExerciseReading(heartRate = 99))
         val match = startMatch()
         flow.onReading(ExerciseReading(heartRate = 100))
-        assertEquals(100, match.session.recorder.heartRate)
+        assertEquals(100, match.play.heartRate)
+        assertEquals(0, match.play.timerSeconds)
         assertEquals(1, match.final.pages().first().rows.size)
         assertEquals(MatchKind.NOT_SET, match.final.tags.kind)
     }

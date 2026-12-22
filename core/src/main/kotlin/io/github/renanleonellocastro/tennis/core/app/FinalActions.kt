@@ -1,5 +1,6 @@
 package io.github.renanleonellocastro.tennis.core.app
 
+import io.github.renanleonellocastro.tennis.core.flow.ScoreText
 import io.github.renanleonellocastro.tennis.core.model.MatchKind
 import io.github.renanleonellocastro.tennis.core.model.MatchTags
 import io.github.renanleonellocastro.tennis.core.model.Surface
@@ -12,6 +13,8 @@ import io.github.renanleonellocastro.tennis.core.share.ShareLink
 class FinalActions(private val state: AppState, private val session: MatchSession, private val match: MatchActions) {
     val tags: MatchTags get() = state.tagsDraft
     val timerSeconds: Int get() = session.recorder.clock.timerSeconds()
+    val winner: Int get() = session.engine.state.winner
+    val score: String get() = ScoreText.of(session.engine.state)
 
     fun pages(): List<ReportPage> =
         MatchReport(session.engine.state, session.engine.statistics, session.recorder.record(), session.setup.isDetailed).pages()

@@ -9,17 +9,16 @@ import io.github.renanleonellocastro.tennis.core.support.FakeTime
 import io.github.renanleonellocastro.tennis.core.support.MemoryStore
 import io.github.renanleonellocastro.tennis.core.support.SampleMatch
 import io.github.renanleonellocastro.tennis.core.support.ViewerDecoder
-import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
  * The share link of the watch, read by the web viewer's own JavaScript: the
  * viewer decodes it, builds its report from it, and writes the very same JSON
- * text and the very same link for that report.
+ * text for that report. The compressed bytes can differ between zlib builds
+ * (Java and Node on Linux use different ones), so the contract is the JSON text.
  */
 class ViewerContractTest {
     @Test
@@ -28,7 +27,6 @@ class ViewerContractTest {
         val fragment = ShareLink.fragment(ShareLink.payload(session.snapshot(MatchTags(Surface.CLAY, MatchKind.MATCH)), ShareLink.UNNAMED, "pt"))
         val decoded = ViewerDecoder.decode(fragment)
         assertEquals(decoded.text("watchText"), decoded.text("viewerText"))
-        assertTrue(decoded.getValue("isSameLink").jsonPrimitive.boolean)
         assertEquals(SampleMatch.SCORE, decoded.text("score"))
         assertEquals("me", decoded.text("winner"))
         assertEquals(session.engine.entries.size, decoded.number("points"))

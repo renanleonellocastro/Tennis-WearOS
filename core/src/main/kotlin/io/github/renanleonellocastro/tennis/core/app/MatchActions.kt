@@ -14,9 +14,15 @@ class MatchActions(private val state: AppState, private val session: MatchSessio
     val scoreboard: Scoreboard get() = Scoreboard.of(session.engine.state)
     val step: PointStep get() = input.step
     val isPaused: Boolean get() = session.isPaused
+    val timerSeconds: Int get() = session.recorder.clock.timerSeconds()
+    val heartRate: Int? get() = session.recorder.heartRate
 
     /** The notice of the newest entry, shown for a moment by the screen. */
     var notice: Notice? = null
+        private set
+
+    /** Counts the notices, so the screen shows the same notice again when it repeats. */
+    var noticeSerial: Int = 0
         private set
 
     fun pointFor(player: Int) = unlessPaused { logged(input.pointFor(player)) }
@@ -65,6 +71,7 @@ class MatchActions(private val state: AppState, private val session: MatchSessio
 
     private fun announce(notice: Notice) {
         this.notice = notice
+        noticeSerial++
         state.ports.haptics.buzz(notice)
         state.show(Screen.Match)
     }

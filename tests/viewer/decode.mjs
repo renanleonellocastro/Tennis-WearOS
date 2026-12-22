@@ -1,6 +1,6 @@
 // Reads a share link of the watch with the web viewer's own code (viewer/js/report of the Tennis repository).
-// It prints the JSON text inside the link, the text the viewer writes for the same report, whether the two
-// links are equal byte for byte, and what the viewer's report shows.
+// It prints the JSON text inside the link, the JSON text the viewer writes for the same report (the two must be
+// equal byte for byte) and what the viewer's report shows.
 // Usage: node decode.mjs <viewer checkout> <fragment>
 import { pathToFileURL } from 'node:url';
 
@@ -23,7 +23,6 @@ const report = buildReport(shared.snapshot);
 console.log(JSON.stringify({
   watchText,
   viewerText: await inflatedText(viewerLink),
-  isSameLink: viewerLink === fragment,
   kind: report.kind,
   score: report.score?.text ?? null,
   winner: report.score?.winner ?? null,
